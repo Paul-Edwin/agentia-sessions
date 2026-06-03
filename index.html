@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGENTIA — Bootcamp Consultant IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a;--bg2:#111111;--bg3:#1a1a1a;
+  --orange:#ff6b1a;--orange2:#ff8c42;--orange3:#ffad75;
+  --white:#f0ebe3;--dim:#555555;--mid:#888888;
+  --brd:#222222;--brd2:#333333;
+  --green:#22c55e;--red:#ef4444;--amber:#f59e0b;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;min-height:100vh;padding:0 0 80px;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.35;}
+
+/* HEADER */
+.hdr{background:rgba(10,10,10,.96);border-bottom:1px solid var(--brd);padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);}
+.hdr-brand{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;display:flex;align-items:center;gap:10px;color:var(--white);}
+.hdr-brand span{color:var(--orange);}
+.hdr-tag{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--dim);border:1px solid var(--brd2);padding:4px 10px;border-radius:3px;}
+
+/* HERO */
+.hero{padding:60px 40px 48px;border-bottom:1px solid var(--brd);max-width:960px;margin:0 auto;}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--orange);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--orange);}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,7vw,84px);line-height:.9;letter-spacing:-1px;margin-bottom:16px;}
+.hero-title em{color:var(--orange);font-style:normal;}
+.hero-sub{color:var(--mid);font-size:14px;line-height:1.8;max-width:520px;margin-bottom:32px;}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap;}
+.stat{display:flex;flex-direction:column;gap:4px;}
+.stat-n{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--orange);line-height:1;}
+.stat-l{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;}
+
+/* WRAP */
+.wrap{max-width:960px;margin:0 auto;padding:0 40px;}
+
+/* PHASE LABEL */
+.phase-label{display:flex;align-items:center;gap:14px;margin:48px 0 20px;}
+.phase-label span{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--orange);text-transform:uppercase;white-space:nowrap;}
+.phase-label::before,.phase-label::after{content:'';flex:1;height:1px;background:var(--brd);}
+
+/* SESSION CARDS */
+.sessions-grid{display:flex;flex-direction:column;gap:12px;}
+.session-card{background:var(--bg2);border:1px solid var(--brd2);border-radius:12px;overflow:hidden;transition:border-color .2s,transform .15s;text-decoration:none;display:block;}
+.session-card:hover{border-color:var(--orange);transform:translateY(-1px);}
+.session-card-inner{padding:20px 24px;display:flex;align-items:center;gap:20px;}
+.session-num{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--brd2);line-height:1;min-width:44px;transition:color .2s;}
+.session-card:hover .session-num{color:var(--orange);}
+.session-info{flex:1;}
+.session-day{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-bottom:5px;}
+.session-title{font-size:15px;font-weight:600;color:var(--white);margin-bottom:4px;}
+.session-sub{font-size:12px;color:var(--mid);line-height:1.5;}
+.session-status{display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
+.badge-valid{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1px;padding:4px 10px;border-radius:4px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.25);color:var(--green);white-space:nowrap;}
+.badge-locked{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1px;padding:4px 10px;border-radius:4px;background:rgba(85,85,85,.12);border:1px solid rgba(85,85,85,.2);color:var(--dim);white-space:nowrap;}
+.arrow{font-size:16px;color:var(--dim);transition:color .2s,transform .2s;}
+.session-card:hover .arrow{color:var(--orange);transform:translateX(3px);}
+
+/* LOCKED CARD */
+.session-card.locked{opacity:.45;pointer-events:none;}
+
+/* FOOTER */
+.footer{max-width:960px;margin:60px auto 0;padding:0 40px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--brd);padding-top:24px;}
+.footer-txt{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim);}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;color:var(--dim);}
+.footer-logo span{color:var(--orange);}
+
+@media(max-width:640px){
+  .hdr{padding:0 20px;}
+  .hero,.wrap{padding-left:20px;padding-right:20px;}
+  .session-card-inner{flex-wrap:wrap;gap:12px;}
+  .session-status{flex-direction:row;align-items:center;}
+  .hero-stats{gap:20px;}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-brand">
+    <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+      <polygon points="18,2 33,10 33,26 18,34 3,26 3,10" fill="none" stroke="#ff6b1a" stroke-width="1.5" opacity=".5"/>
+      <circle cx="18" cy="18" r="3" fill="#ff6b1a"/>
+      <line x1="18" y1="5" x2="18" y2="15" stroke="#ff6b1a" stroke-width="1.5" opacity=".7"/>
+      <line x1="18" y1="21" x2="18" y2="31" stroke="#ff6b1a" stroke-width="1.5" opacity=".7"/>
+    </svg>
+    AGENT<span>IA</span>
+  </div>
+  <div class="hdr-tag">BOOTCAMP CONSULTANT IA — 120 SESSIONS</div>
+</div>
+
+<div class="hero">
+  <div class="eyebrow">Bootcamp Consultant IA</div>
+  <div class="hero-title">SESSIONS<br><em>VALIDÉES</em></div>
+  <p class="hero-sub">Toutes tes fiches récap de sessions. Chaque session validée est une brique de plus vers ton objectif de consultant IA.</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-n">4</div><div class="stat-l">Sessions validées</div></div>
+    <div class="stat"><div class="stat-n">120</div><div class="stat-l">Sessions au total</div></div>
+    <div class="stat"><div class="stat-n">3%</div><div class="stat-l">Progression</div></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- PHASE 1 -->
+  <div class="phase-label"><span>Phase 1 — Fondamentaux IA — Sessions 01 → 20</span></div>
+  <div class="sessions-grid">
+
+    <a href="session-01.html" class="session-card">
+      <div class="session-card-inner">
+        <div class="session-num">01</div>
+        <div class="session-info">
+          <div class="session-day">Jour 01 / 120</div>
+          <div class="session-title">Comprendre l'IA Agentique</div>
+          <div class="session-sub">IA générative vs IA agentique · Percevoir → Raisonner → Agir · Premier prompt de veille pré-RDV</div>
+        </div>
+        <div class="session-status">
+          <span class="badge-valid">✓ VALIDÉE</span>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="session-02.html" class="session-card">
+      <div class="session-card-inner">
+        <div class="session-num">02</div>
+        <div class="session-info">
+          <div class="session-day">Jour 02 / 120</div>
+          <div class="session-title">Prompting Avancé — Structure RCTF</div>
+          <div class="session-sub">Rôle · Contexte · Tâche · Format · Templates commerciaux réutilisables</div>
+        </div>
+        <div class="session-status">
+          <span class="badge-valid">✓ VALIDÉE</span>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="session-03.html" class="session-card">
+      <div class="session-card-inner">
+        <div class="session-num">03</div>
+        <div class="session-info">
+          <div class="session-day">Jour 03 / 120</div>
+          <div class="session-title">Claude — Chat, Projects & Instructions Système</div>
+          <div class="session-sub">3 modes Claude · Configuration Project · Instructions système personnalisées</div>
+        </div>
+        <div class="session-status">
+          <span class="badge-valid">✓ VALIDÉE</span>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <a href="session-04.html" class="session-card">
+      <div class="session-card-inner">
+        <div class="session-num">04</div>
+        <div class="session-info">
+          <div class="session-day">Jour 04 / 120</div>
+          <div class="session-title">Workflows & Architecture de Flux</div>
+          <div class="session-sub">Trigger → Action → Output · Agent Commercial · Agent Productivité · Mapping outils</div>
+        </div>
+        <div class="session-status">
+          <span class="badge-valid">✓ VALIDÉE</span>
+          <span class="arrow">→</span>
+        </div>
+      </div>
+    </a>
+
+    <div class="session-card locked">
+      <div class="session-card-inner">
+        <div class="session-num">05</div>
+        <div class="session-info">
+          <div class="session-day">Jour 05 / 120</div>
+          <div class="session-title">À venir</div>
+          <div class="session-sub">Session verrouillée — valide la session précédente pour débloquer</div>
+        </div>
+        <div class="session-status">
+          <span class="badge-locked">⚿ VERROUILLÉE</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase-label"><span>Phase 2 — Automatisation — Sessions 21 → 45</span></div>
+  <div class="sessions-grid">
+    <div class="session-card locked">
+      <div class="session-card-inner">
+        <div class="session-num">21</div>
+        <div class="session-info">
+          <div class="session-day">Phase 2 — À venir</div>
+          <div class="session-title">Automatisation avec Make</div>
+          <div class="session-sub">Sessions débloquées au fur et à mesure de ta progression</div>
+        </div>
+        <div class="session-status"><span class="badge-locked">⚿ VERROUILLÉE</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase-label"><span>Phase 3 — Agents IA — Sessions 46 → 75</span></div>
+  <div class="sessions-grid">
+    <div class="session-card locked">
+      <div class="session-card-inner">
+        <div class="session-num">46</div>
+        <div class="session-info">
+          <div class="session-day">Phase 3 — À venir</div>
+          <div class="session-title">Architecture Agents IA</div>
+          <div class="session-sub">Sessions débloquées au fur et à mesure de ta progression</div>
+        </div>
+        <div class="session-status"><span class="badge-locked">⚿ VERROUILLÉE</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="phase-label"><span>Phase 4 — Cas Réels — Sessions 76 → 100</span></div>
+  <div class="sessions-grid">
+    <div class="session-card locked">
+      <div class="session-card-inner">
+        <div class="session-num">76</div>
+        <div class="session-info">
+          <div class="session-day">Phase 4 — À venir</div>
+          <div class="session-title">Audit Client Terrain</div>
+          <div class="session-sub">Sessions débloquées au fur et à mesure de ta progression</div>
+        </div>
+        <div class="session-status"><span class="badge-locked">⚿ VERROUILLÉE</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 5 -->
+  <div class="phase-label"><span>Phase 5 — Branding & Vente — Sessions 101 → 120</span></div>
+  <div class="sessions-grid">
+    <div class="session-card locked">
+      <div class="session-card-inner">
+        <div class="session-num">101</div>
+        <div class="session-info">
+          <div class="session-day">Phase 5 — À venir</div>
+          <div class="session-title">Positionnement & Niche</div>
+          <div class="session-sub">Sessions débloquées au fur et à mesure de ta progression</div>
+        </div>
+        <div class="session-status"><span class="badge-locked">⚿ VERROUILLÉE</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-txt">AGENTIA — Bootcamp Consultant IA<br>4 / 120 sessions validées</div>
+  <div class="footer-logo">AGENT<span>IA</span></div>
+</div>
+
+</body>
+</html>
