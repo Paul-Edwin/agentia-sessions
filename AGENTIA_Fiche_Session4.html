@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGENTIA — Fiche Session 04</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0a;--bg2:#111111;--bg3:#1a1a1a;
+  --orange:#ff6b1a;--orange2:#ff8c42;--orange3:#ffad75;
+  --white:#f0ebe3;--dim:#555555;--mid:#888888;
+  --brd:#222222;--brd2:#333333;
+  --green:#22c55e;--red:#ef4444;--amber:#f59e0b;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;min-height:100vh;padding:0 0 80px;}
+
+/* NOISE */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.35;}
+
+/* HEADER */
+.hdr{background:rgba(10,10,10,.96);border-bottom:1px solid var(--brd);padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);}
+.hdr-brand{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;display:flex;align-items:center;gap:10px;}
+.hdr-brand span{color:var(--orange);}
+.hdr-tag{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--dim);border:1px solid var(--brd2);padding:4px 10px;border-radius:3px;}
+
+/* HERO */
+.hero{padding:52px 40px 40px;border-bottom:1px solid var(--brd);max-width:960px;margin:0 auto;}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--orange);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--orange);}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,6vw,72px);line-height:.95;letter-spacing:-1px;margin-bottom:14px;}
+.hero-title em{color:var(--orange);font-style:normal;}
+.hero-sub{color:var(--mid);font-size:14px;line-height:1.7;max-width:540px;margin-bottom:28px;}
+.hero-badges{display:flex;gap:10px;flex-wrap:wrap;}
+.badge{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;border-radius:4px;padding:5px 12px;}
+.badge-orange{background:var(--orange);color:#000;font-weight:600;}
+.badge-outline{border:1px solid var(--brd2);color:var(--dim);}
+.badge-green{background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);color:var(--green);}
+
+/* WRAP */
+.wrap{max-width:960px;margin:0 auto;padding:0 40px;}
+
+/* SECTION CARD */
+.section-card{margin-top:32px;background:var(--bg2);border:1px solid var(--brd2);border-radius:12px;overflow:hidden;}
+.section-head{padding:22px 28px 18px;border-bottom:1px solid var(--brd);display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;}
+.section-head::after{content:'';position:absolute;top:0;right:0;width:160px;height:100%;background:linear-gradient(90deg,transparent,rgba(255,107,26,.04));pointer-events:none;}
+.section-ico{font-size:20px;}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2.5px;color:var(--orange);text-transform:uppercase;}
+.section-title{font-size:15px;font-weight:600;color:var(--white);}
+.section-body{padding:24px 28px;}
+
+/* TASK ITEM */
+.task-block{margin-bottom:20px;}
+.task-block:last-child{margin-bottom:0;}
+.task-num{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.task-num::after{content:'';flex:1;height:1px;background:var(--brd);}
+.task-label{display:flex;align-items:flex-start;gap:10px;padding:12px 16px;background:rgba(255,107,26,.04);border:1px solid rgba(255,107,26,.1);border-radius:6px;font-size:13px;color:var(--mid);line-height:1.7;margin-bottom:10px;}
+.task-arrow{color:var(--orange);font-family:'JetBrains Mono',monospace;font-size:11px;margin-top:2px;flex-shrink:0;}
+.task-answer{background:#050505;border:1px solid var(--brd2);border-left:3px solid var(--green);border-radius:6px;padding:16px 18px;position:relative;}
+.answer-tag{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--green);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.answer-tag svg{width:10px;height:10px;fill:var(--green);}
+.answer-body{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--orange3);line-height:1.8;white-space:pre-wrap;}
+.answer-body strong{color:var(--white);font-weight:600;}
+.answer-body .hl{color:var(--green);}
+.answer-body .dim{color:var(--mid);}
+
+/* PROMPT BOX */
+.prompt-wrap{background:#050505;border:1px solid var(--brd2);border-left:3px solid var(--orange);border-radius:6px;padding:18px;margin-top:4px;position:relative;}
+.prompt-tag{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-bottom:10px;}
+.prompt-body{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--orange3);line-height:1.9;white-space:pre-wrap;}
+.copybtn{position:absolute;top:10px;right:10px;background:rgba(255,107,26,.1);border:1px solid rgba(255,107,26,.2);border-radius:4px;color:var(--orange);font-family:'JetBrains Mono',monospace;font-size:9px;padding:3px 8px;cursor:pointer;letter-spacing:1px;transition:all .2s;}
+.copybtn:hover{background:rgba(255,107,26,.2);}
+
+/* BIZ */
+.biz-box{background:rgba(255,107,26,.06);border:1px solid rgba(255,107,26,.15);border-radius:8px;padding:18px;margin-top:6px;}
+.biz-price{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;color:var(--orange);margin-bottom:6px;}
+.biz-det{font-size:12px;color:var(--mid);line-height:1.7;}
+
+/* LIVRABLES */
+.livrable-list{display:flex;flex-direction:column;gap:10px;margin-top:4px;}
+.livrable{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:rgba(34,197,94,.04);border:1px solid rgba(34,197,94,.12);border-radius:6px;font-size:13px;color:var(--mid);line-height:1.6;}
+.livrable-n{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--green);font-weight:600;flex-shrink:0;min-width:20px;}
+
+/* SEPARATOR */
+.sep{border:none;border-top:1px solid var(--brd);margin:28px 0 0;}
+
+/* DIVIDER LABEL */
+.div-lbl{display:flex;align-items:center;gap:14px;margin:32px 0 0;}
+.div-lbl span{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2.5px;color:var(--dim);text-transform:uppercase;white-space:nowrap;}
+.div-lbl::before,.div-lbl::after{content:'';flex:1;height:1px;background:var(--brd);}
+
+/* FOOTER */
+.footer{max-width:960px;margin:48px auto 0;padding:0 40px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--brd);padding-top:24px;}
+.footer-txt{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim);}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;color:var(--dim);}
+.footer-logo span{color:var(--orange);}
+
+@media(max-width:640px){.hdr{padding:0 20px;}.hero,.wrap{padding-left:20px;padding-right:20px;}.section-body{padding:18px 20px;}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-brand">
+    <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+      <polygon points="18,2 33,10 33,26 18,34 3,26 3,10" fill="none" stroke="#ff6b1a" stroke-width="1.5" opacity=".5"/>
+      <circle cx="18" cy="18" r="3" fill="#ff6b1a"/>
+      <line x1="18" y1="5" x2="18" y2="15" stroke="#ff6b1a" stroke-width="1.5" opacity=".7"/>
+      <line x1="18" y1="21" x2="18" y2="31" stroke="#ff6b1a" stroke-width="1.5" opacity=".7"/>
+    </svg>
+    AGENT<span>IA</span>
+  </div>
+  <div class="hdr-tag">FICHE RÉCAP — SESSION 04</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="eyebrow">Bootcamp Consultant IA — Phase 1</div>
+  <div class="hero-title">WORKFLOWS &<br><em>ARCHITECTURE</em><br>DE FLUX</div>
+  <p class="hero-sub">Avant d'automatiser, comprendre comment les données circulent entre les outils. Penser en "flux de données" — la compétence fondamentale de tout consultant en automatisation IA.</p>
+  <div class="hero-badges">
+    <span class="badge badge-orange">JOUR 04 / 120</span>
+    <span class="badge badge-outline">PHASE 1 — FONDAMENTAUX</span>
+    <span class="badge badge-green">✓ SESSION VALIDÉE</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- OBJECTIF -->
+  <div class="section-card">
+    <div class="section-head">
+      <span class="section-ico">🎯</span>
+      <div>
+        <div class="section-label">Objectif du jour</div>
+        <div class="section-title">Penser en "flux de données"</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="answer-body">Penser en <strong>"flux de données"</strong> — la compétence fondamentale de tout consultant en automatisation IA.
+
+Maîtriser le schéma universel : <span class="hl">Trigger → Action → Output</span>
+
+• <strong>Trigger</strong> = l'événement déclencheur (ex : réception d'un email, soumission d'un formulaire, nouvelle ligne dans un tableau)
+• <strong>Action</strong> = ce qu'on fait avec cet événement (ex : enrichir avec l'IA, envoyer un email, mettre à jour un CRM)
+• <strong>Output</strong> = le résultat final livré (ex : fiche prospect, email rédigé, tâche créée)
+
+Comprendre ce schéma = comprendre n'importe quelle automatisation, quel que soit l'outil utilisé (Make, n8n, Zapier…).</div>
+    </div>
+  </div>
+
+  <!-- EXERCICE PRATIQUE -->
+  <div class="div-lbl"><span>Exercice pratique — Tâches & Réponses</span></div>
+
+  <div class="section-card">
+    <div class="section-head">
+      <span class="section-ico">🛠️</span>
+      <div>
+        <div class="section-label">Exercice pratique</div>
+        <div class="section-title">5 tâches à réaliser</div>
+      </div>
+    </div>
+    <div class="section-body">
+
+      <!-- TÂCHE 1 -->
+      <div class="task-block">
+        <div class="task-num">Tâche 01</div>
+        <div class="task-label">
+          <span class="task-arrow">→</span>
+          Sur papier ou Notion, dessine le flux de ton Agent Commercial
+        </div>
+        <div class="task-answer">
+          <div class="answer-tag">
+            <svg viewBox="0 0 10 10"><path d="M1 5l3 3 5-5" stroke="#22c55e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            RÉPONSE VALIDÉE
+          </div>
+          <div class="answer-body"><strong>Schéma du flux Agent Commercial :</strong>
+
+<span class="hl">1. PROSPECT</span> (point de départ)
+   └→ Réception d'un nom d'entreprise / d'un contact LinkedIn
+
+<span class="hl">2. VEILLE IA</span> (Claude / Perplexity)
+   └→ Recherche automatique : secteur, CA, concurrents, décideur
+
+<span class="hl">3. FICHE STRUCTURÉE</span> (output IA)
+   └→ Génération d'une fiche pré-RDV en RCTF : 5 points clés
+
+<span class="hl">4. EMAIL PERSONNALISÉ</span> (Make / n8n + Claude)
+   └→ Rédaction automatique d'un email de prise de contact
+
+<span class="hl">5. PROPOSITION COMMERCIALE</span> (output final)
+   └→ Génération d'un document PDF personnalisé à envoyer
+
+<span class="dim">Format de représentation recommandé : schéma en boîtes connectées par des flèches dans Notion (vue Board ou mind map). Nommer chaque étape + indiquer l'outil responsable.</span></div>
+        </div>
+      </div>
+
+      <!-- TÂCHE 2 -->
+      <div class="task-block">
+        <div class="task-num">Tâche 02</div>
+        <div class="task-label">
+          <span class="task-arrow">→</span>
+          Identifie : le trigger, les 5 étapes, l'output
+        </div>
+        <div class="task-answer">
+          <div class="answer-tag">
+            <svg viewBox="0 0 10 10"><path d="M1 5l3 3 5-5" stroke="#22c55e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            RÉPONSE VALIDÉE
+          </div>
+          <div class="answer-body"><strong>Pour l'Agent Commercial :</strong>
+
+<span class="hl">TRIGGER :</span>   Ajout d'un nouveau prospect dans une liste (Airtable, Google Sheets, formulaire)
+
+<span class="hl">ÉTAPE 1 :</span>  Extraction des données de l'entreprise (nom, secteur, taille)
+<span class="hl">ÉTAPE 2 :</span>  Recherche IA sur le web (actualités, concurrents, décideur)
+<span class="hl">ÉTAPE 3 :</span>  Génération de la fiche pré-RDV avec Claude (prompt RCTF)
+<span class="hl">ÉTAPE 4 :</span>  Rédaction de l'email d'approche personnalisé
+<span class="hl">ÉTAPE 5 :</span>  Envoi ou stockage du livrable dans le CRM / dossier Notion
+
+<span class="hl">OUTPUT :</span>    Fiche prospect + email personnalisé prêt à envoyer, en moins de 3 minutes</div>
+        </div>
+      </div>
+
+      <!-- TÂCHE 3 -->
+      <div class="task-block">
+        <div class="task-num">Tâche 03</div>
+        <div class="task-label">
+          <span class="task-arrow">→</span>
+          Fais pareil pour l'Agent Productivité
+        </div>
+        <div class="task-answer">
+          <div class="answer-tag">
+            <svg viewBox="0 0 10 10"><path d="M1 5l3 3 5-5" stroke="#22c55e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            RÉPONSE VALIDÉE
+          </div>
+          <div class="answer-body"><strong>Schéma du flux Agent Productivité :</strong>
+
+<span class="hl">TRIGGER :</span>   Réception d'un nouvel email dans Gmail (filtre : expéditeur inconnu ou objet "RDV")
+
+<span class="hl">ÉTAPE 1 :</span>  EMAIL → Lecture et extraction du contenu brut
+<span class="hl">ÉTAPE 2 :</span>  TRI IA → Classification automatique (urgent / info / action requise / spam)
+<span class="hl">ÉTAPE 3 :</span>  RÉSUMÉ → Synthèse de l'email en 3 lignes par Claude
+<span class="hl">ÉTAPE 4 :</span>  BROUILLON → Génération d'une réponse adaptée au ton et au contexte
+<span class="hl">ÉTAPE 5 :</span>  AGENDA → Création automatique d'un événement Google Calendar si RDV détecté
+
+<span class="hl">OUTPUT :</span>    Email résumé + brouillon de réponse + tâche créée si besoin — <strong>zéro action manuelle</strong></div>
+        </div>
+      </div>
+
+      <!-- TÂCHE 4 -->
+      <div class="task-block">
+        <div class="task-num">Tâche 04</div>
+        <div class="task-label">
+          <span class="task-arrow">→</span>
+          Pour chaque étape : quel outil l'exécute ?
+        </div>
+        <div class="task-answer">
+          <div class="answer-tag">
+            <svg viewBox="0 0 10 10"><path d="M1 5l3 3 5-5" stroke="#22c55e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            RÉPONSE VALIDÉE
+          </div>
+          <div class="answer-body"><strong>Mapping Outil ↔ Étape — Agent Commercial :</strong>
+
+<span class="hl">Trigger</span>              → Airtable / Google Sheets (nouvelle ligne)
+<span class="hl">Veille IA</span>            → Make (module HTTP) + Perplexity / Claude
+<span class="hl">Génération fiche</span>     → Claude API (prompt RCTF injecté via Make)
+<span class="hl">Email personnalisé</span>   → Claude (rédaction) + Gmail (envoi via Make)
+<span class="hl">Stockage livrable</span>    → Notion / Google Drive + CRM (HubSpot/Pipedrive)
+
+<strong>Mapping Outil ↔ Étape — Agent Productivité :</strong>
+
+<span class="hl">Trigger</span>              → Gmail (Watch Emails via Make)
+<span class="hl">Tri IA</span>               → Claude (classification par prompt)
+<span class="hl">Résumé</span>               → Claude (summarization)
+<span class="hl">Brouillon réponse</span>   → Claude (génération draft)
+<span class="hl">Agenda</span>               → Google Calendar (Create Event via Make)
+
+<span class="dim">Règle d'or : Make/n8n = le chef d'orchestre. Claude = le cerveau IA. Les apps tierces = les bras exécutants.</span></div>
+        </div>
+      </div>
+
+      <!-- TÂCHE 5 -->
+      <div class="task-block">
+        <div class="task-num">Tâche 05</div>
+        <div class="task-label">
+          <span class="task-arrow">→</span>
+          Identifie les points de friction potentiels
+        </div>
+        <div class="task-answer">
+          <div class="answer-tag">
+            <svg viewBox="0 0 10 10"><path d="M1 5l3 3 5-5" stroke="#22c55e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            RÉPONSE VALIDÉE
+          </div>
+          <div class="answer-body"><strong>Points de friction Agent Commercial :</strong>
+
+<span class="hl">⚠ Données incomplètes</span>  → Prospect mal renseigné = fiche IA de mauvaise qualité
+   Solution : ajouter une étape de validation manuelle avant l'envoi
+
+<span class="hl">⚠ Hallucinations IA</span>    → Claude peut inventer des infos sur l'entreprise
+   Solution : utiliser Perplexity pour la recherche web avant Claude
+
+<span class="hl">⚠ Limite de tokens</span>     → Trop d'infos en input = réponse tronquée
+   Solution : structurer le prompt pour limiter l'input à l'essentiel
+
+<strong>Points de friction Agent Productivité :</strong>
+
+<span class="hl">⚠ Faux positifs</span>        → Emails non urgents classifiés "urgent"
+   Solution : affiner le prompt de tri avec des exemples concrets
+
+<span class="hl">⚠ Ton inadapté</span>         → Brouillon trop formel ou trop décontracté
+   Solution : injecter le profil de communication du destinataire
+
+<span class="hl">⚠ Échec connexion API</span>  → Make échoue si Gmail ou Claude API est indisponible
+   Solution : ajouter un module de gestion d'erreur + notification Slack</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MINI-AGENT -->
+  <div class="div-lbl"><span>Mini-Agent à construire</span></div>
+
+  <div class="section-card">
+    <div class="section-head">
+      <span class="section-ico">🤖</span>
+      <div>
+        <div class="section-label">Mini-Agent</div>
+        <div class="section-title">Les 2 schémas de flux à livrer</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="answer-body"><strong>Livrable 1 — Schéma Agent Commercial :</strong>
+<span class="hl">Prospect → Veille IA → Fiche → Email → Proposition</span>
+
+Représentation attendue : 5 boîtes connectées dans Notion, avec pour chaque boîte :
+• Nom de l'étape
+• Outil utilisé
+• Input attendu / Output produit
+• Temps estimé d'exécution automatique
+
+<strong>Livrable 2 — Schéma Agent Productivité :</strong>
+<span class="hl">Email → Tri IA → Résumé → Brouillon → Agenda</span>
+
+Représentation attendue : même format que ci-dessus.
+
+<span class="dim">Ces deux schémas constituent la colonne vertébrale de ton offre consultant. Tu peux les montrer à un prospect dès le Jour 4 pour visualiser concrètement ce que tu sais construire.</span></div>
+    </div>
+  </div>
+
+  <!-- PROMPT -->
+  <div class="div-lbl"><span>Prompt à maîtriser</span></div>
+
+  <div class="section-card">
+    <div class="section-head">
+      <span class="section-ico">💬</span>
+      <div>
+        <div class="section-label">Prompt à créer</div>
+        <div class="section-title">Analyse de workflow par Claude</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="prompt-wrap">
+        <div class="prompt-tag">// PROMPT — à envoyer dans le chat Claude</div>
+        <button class="copybtn" onclick="copyPrompt(this)">COPIER</button>
+        <div class="prompt-body" id="mainPrompt">Analyse ce workflow pour mon Agent Commercial :
+[COLLE TON SCHÉMA ICI]
+
+Dis-moi :
+1. Les étapes manquantes
+2. Les points de friction
+3. Les meilleurs outils par étape
+4. Comment simplifier pour une v1
+5. Estimation du temps de build</div>
+      </div>
+      <div style="margin-top:20px;">
+        <div class="answer-tag" style="margin-bottom:12px;">
+          <svg viewBox="0 0 10 10" style="width:10px;height:10px;fill:none;"><path d="M1 5l3 3 5-5" stroke="#22c55e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          POURQUOI CE PROMPT FONCTIONNE
+        </div>
+        <div class="answer-body">Ce prompt applique implicitement la structure <strong>RCTF</strong> vue au Jour 2 :
+
+<span class="hl">Rôle</span>     → Claude est positionné comme expert architecture IA
+<span class="hl">Contexte</span>  → Tu lui fournis ton schéma (les données brutes)
+<span class="hl">Tâche</span>     → 5 questions précises, chacune actionnables
+<span class="hl">Format</span>    → Liste numérotée = réponse structurée et lisible
+
+La variable <strong>[COLLE TON SCHÉMA ICI]</strong> est ta brique réutilisable : remplace par n'importe quel workflow pour obtenir une analyse pro en 30 secondes.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAS RÉEL -->
+  <div class="div-lbl"><span>Cas réel d'entreprise</span></div>
+
+  <div class="section-card">
+    <div class="section-head">
+      <span class="section-ico">🏢</span>
+      <div>
+        <div class="section-label">Business Case</div>
+        <div class="section-title">Startup SaaS B2B — 5 à 20 personnes</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="biz-box">
+        <div class="biz-price">Setup 2 500€ + 600€/mois</div>
+        <div class="biz-det">2 commerciaux perdent 4h/jour en tâches manuelles (veille prospect, saisie CRM, emails répétitifs). Un workflow automatisé récupère ces 4h/jour.<br><br><strong style="color:#f0ebe3">ROI calculé :</strong> 4h × 2 commerciaux × 22 jours × 50€/h = <strong style="color:#ff6b1a">8 800€/mois récupérés</strong>. Ton setup à 2 500€ est rentabilisé en 9 jours.<br><br>Argument de vente : "Je vous facture 2 500€ une fois. Vous économisez 8 800€ chaque mois. Quand voulez-vous commencer ?"</div>
+      </div>
+      <div style="margin-top:16px;">
+        <div class="answer-tag" style="margin-bottom:12px;">
+          <svg viewBox="0 0 10 10" style="width:10px;height:10px;fill:none;"><path d="M1 5l3 3 5-5" stroke="#22c55e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          COMMENT PITCHER CE CAS
+        </div>
+        <div class="answer-body">Dans un RDV, tu dessines le schéma Trigger → Action → Output sur une feuille ou un écran, et tu montres :
+1. Ce que l'entreprise fait aujourd'hui (manuellement)
+2. Ce que le workflow fait à leur place (automatiquement)
+3. Le calcul ROI en direct
+
+<span class="dim">Un schéma de flux bien dessiné vaut mieux qu'une présentation de 30 slides.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RÉSULTATS ATTENDUS -->
+  <div class="div-lbl"><span>Résultats attendus — Livrables validés</span></div>
+
+  <div class="section-card">
+    <div class="section-head">
+      <span class="section-ico">✅</span>
+      <div>
+        <div class="section-label">Résultats attendus</div>
+        <div class="section-title">4 livrables à avoir produits</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="livrable-list">
+        <div class="livrable">
+          <span class="livrable-n">01</span>
+          <div>
+            <strong style="color:var(--white);display:block;margin-bottom:4px;">Schéma flux Agent Commercial</strong>
+            Notion ou papier — 5 étapes : Prospect → Veille IA → Fiche → Email → Proposition. Chaque boîte contient l'outil utilisé et l'output produit.
+          </div>
+        </div>
+        <div class="livrable">
+          <span class="livrable-n">02</span>
+          <div>
+            <strong style="color:var(--white);display:block;margin-bottom:4px;">Schéma flux Agent Productivité</strong>
+            Notion ou papier — 5 étapes : Email → Tri IA → Résumé → Brouillon → Agenda. Points de friction identifiés et notés.
+          </div>
+        </div>
+        <div class="livrable">
+          <span class="livrable-n">03</span>
+          <div>
+            <strong style="color:var(--white);display:block;margin-bottom:4px;">Liste des outils identifiés</strong>
+            Tableau de mapping complet : Make, n8n, Claude API, Gmail, Google Sheets, Airtable, Notion, Google Calendar — avec le rôle de chacun dans les workflows.
+          </div>
+        </div>
+        <div class="livrable">
+          <span class="livrable-n">04</span>
+          <div>
+            <strong style="color:var(--white);display:block;margin-bottom:4px;">Prompt de correction envoyé dans le chat Claude</strong>
+            Description de tes livrables + demande de validation → Claude confirme que tu peux passer au Jour 5.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-txt">Session 04 / 120 — Validée ✓<br>Phase 1 — Fondamentaux IA</div>
+  <div class="footer-logo">AGENT<span>IA</span></div>
+</div>
+
+<script>
+function copyPrompt(btn){
+  const txt=document.getElementById('mainPrompt').textContent.trim();
+  navigator.clipboard.writeText(txt).then(()=>{
+    btn.textContent='COPIÉ ✓';
+    setTimeout(()=>btn.textContent='COPIER',2500);
+  });
+}
+</script>
+</body>
+</html>

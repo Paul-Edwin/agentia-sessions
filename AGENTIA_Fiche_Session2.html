@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGENTIA — Fiche Session 02</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--bg2:#111111;--bg3:#1a1a1a;--orange:#ff6b1a;--orange2:#ff8c42;--orange3:#ffad75;--white:#f0ebe3;--dim:#555555;--mid:#888888;--brd:#222222;--brd2:#333333;--green:#22c55e;--red:#ef4444;--amber:#f59e0b;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;min-height:100vh;padding:0 0 80px;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.35;}
+.hdr{background:rgba(10,10,10,.96);border-bottom:1px solid var(--brd);padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);}
+.hdr-brand{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;display:flex;align-items:center;gap:10px;}
+.hdr-brand span{color:var(--orange);}
+.hdr-tag{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--dim);border:1px solid var(--brd2);padding:4px 10px;border-radius:3px;}
+.hero{padding:52px 40px 40px;border-bottom:1px solid var(--brd);max-width:960px;margin:0 auto;}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--orange);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--orange);}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,6vw,72px);line-height:.95;letter-spacing:-1px;margin-bottom:14px;}
+.hero-title em{color:var(--orange);font-style:normal;}
+.hero-sub{color:var(--mid);font-size:14px;line-height:1.7;max-width:540px;margin-bottom:28px;}
+.hero-badges{display:flex;gap:10px;flex-wrap:wrap;}
+.badge{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;border-radius:4px;padding:5px 12px;}
+.badge-orange{background:var(--orange);color:#000;font-weight:600;}
+.badge-outline{border:1px solid var(--brd2);color:var(--dim);}
+.badge-green{background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);color:var(--green);}
+.wrap{max-width:960px;margin:0 auto;padding:0 40px;}
+.section-card{margin-top:32px;background:var(--bg2);border:1px solid var(--brd2);border-radius:12px;overflow:hidden;}
+.section-head{padding:22px 28px 18px;border-bottom:1px solid var(--brd);display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;}
+.section-head::after{content:'';position:absolute;top:0;right:0;width:160px;height:100%;background:linear-gradient(90deg,transparent,rgba(255,107,26,.04));pointer-events:none;}
+.section-ico{font-size:20px;}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2.5px;color:var(--orange);text-transform:uppercase;}
+.section-title{font-size:15px;font-weight:600;color:var(--white);}
+.section-body{padding:24px 28px;}
+.task-block{margin-bottom:20px;}
+.task-block:last-child{margin-bottom:0;}
+.task-num{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.task-num::after{content:'';flex:1;height:1px;background:var(--brd);}
+.task-label{display:flex;align-items:flex-start;gap:10px;padding:12px 16px;background:rgba(255,107,26,.04);border:1px solid rgba(255,107,26,.1);border-radius:6px;font-size:13px;color:var(--mid);line-height:1.7;margin-bottom:10px;}
+.task-arrow{color:var(--orange);font-family:'JetBrains Mono',monospace;font-size:11px;margin-top:2px;flex-shrink:0;}
+.task-answer{background:#050505;border:1px solid var(--brd2);border-left:3px solid var(--green);border-radius:6px;padding:16px 18px;}
+.answer-tag{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--green);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.answer-body{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--orange3);line-height:1.8;white-space:pre-wrap;}
+.answer-body strong{color:var(--white);font-weight:600;}
+.answer-body .hl{color:var(--green);}
+.answer-body .dim{color:var(--mid);}
+.rctf-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+.rctf-cell{background:rgba(255,107,26,.06);border:1px solid rgba(255,107,26,.15);border-radius:6px;padding:14px 16px;}
+.rctf-letter{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--orange);line-height:1;margin-bottom:4px;}
+.rctf-name{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--orange3);text-transform:uppercase;margin-bottom:6px;}
+.rctf-desc{font-size:12px;color:var(--mid);line-height:1.6;}
+.prompt-wrap{background:#050505;border:1px solid var(--brd2);border-left:3px solid var(--orange);border-radius:6px;padding:18px;margin-top:4px;position:relative;}
+.prompt-tag{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-bottom:10px;}
+.prompt-body{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--orange3);line-height:1.9;white-space:pre-wrap;}
+.copybtn{position:absolute;top:10px;right:10px;background:rgba(255,107,26,.1);border:1px solid rgba(255,107,26,.2);border-radius:4px;color:var(--orange);font-family:'JetBrains Mono',monospace;font-size:9px;padding:3px 8px;cursor:pointer;letter-spacing:1px;transition:all .2s;}
+.copybtn:hover{background:rgba(255,107,26,.2);}
+.biz-box{background:rgba(255,107,26,.06);border:1px solid rgba(255,107,26,.15);border-radius:8px;padding:18px;margin-top:6px;}
+.biz-price{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;color:var(--orange);margin-bottom:6px;}
+.biz-det{font-size:12px;color:var(--mid);line-height:1.7;}
+.livrable-list{display:flex;flex-direction:column;gap:10px;margin-top:4px;}
+.livrable{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:rgba(34,197,94,.04);border:1px solid rgba(34,197,94,.12);border-radius:6px;font-size:13px;color:var(--mid);line-height:1.6;}
+.livrable-n{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--green);font-weight:600;flex-shrink:0;min-width:20px;}
+.div-lbl{display:flex;align-items:center;gap:14px;margin:32px 0 0;}
+.div-lbl span{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2.5px;color:var(--dim);text-transform:uppercase;white-space:nowrap;}
+.div-lbl::before,.div-lbl::after{content:'';flex:1;height:1px;background:var(--brd);}
+.footer{max-width:960px;margin:48px auto 0;padding:0 40px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--brd);padding-top:24px;}
+.footer-txt{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim);}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;color:var(--dim);}
+.footer-logo span{color:var(--orange);}
+@media(max-width:640px){.hdr{padding:0 20px;}.hero,.wrap{padding-left:20px;padding-right:20px;}.section-body{padding:18px 20px;}.rctf-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-brand">
+    <svg width="28" height="28" viewBox="0 0 36 36" fill="none"><polygon points="18,2 33,10 33,26 18,34 3,26 3,10" fill="none" stroke="#ff6b1a" stroke-width="1.5" opacity=".5"/><circle cx="18" cy="18" r="3" fill="#ff6b1a"/><line x1="18" y1="5" x2="18" y2="15" stroke="#ff6b1a" stroke-width="1.5" opacity=".7"/><line x1="18" y1="21" x2="18" y2="31" stroke="#ff6b1a" stroke-width="1.5" opacity=".7"/></svg>
+    AGENT<span>IA</span>
+  </div>
+  <div class="hdr-tag">FICHE RÉCAP — SESSION 02</div>
+</div>
+
+<div class="hero">
+  <div class="eyebrow">Bootcamp Consultant IA — Phase 1</div>
+  <div class="hero-title">PROMPTING AVANCÉ<br><em>STRUCTURE RCTF</em></div>
+  <p class="hero-sub">Un bon prompt = 80% du travail. Apprends à donner des instructions précises à Claude et crée des templates professionnels réutilisables pour n'importe quel prospect.</p>
+  <div class="hero-badges">
+    <span class="badge badge-orange">JOUR 02 / 120</span>
+    <span class="badge badge-outline">PHASE 1 — FONDAMENTAUX</span>
+    <span class="badge badge-green">✓ SESSION VALIDÉE</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="section-card">
+    <div class="section-head">
+      <span class="section-ico">🎯</span>
+      <div><div class="section-label">Objectif du jour</div><div class="section-title">Maîtriser la structure RCTF</div></div>
+    </div>
+    <div class="section-body">
+      <div class="answer-body">Maîtriser la structure <strong>RCTF</strong> et créer des prompts professionnels réutilisables comme templates.</div>
+      <div class="rctf-grid">
+        <div class="rctf-cell"><div class="rctf-letter">R</div><div class="rctf-name">Rôle</div><div class="rctf-desc">Qui est Claude dans cette situation ? "Tu es un consultant commercial B2B senior…"</div></div>
+        <div class="rctf-cell"><div class="rctf-letter">C</div><div class="rctf-name">Contexte</div><div class="rctf-desc">Quelle info lui donner ? Nom, secteur, taille, CA, décideur, ancienneté…</div></div>
+        <div class="rctf-cell"><div class="rctf-letter">T</div><div class="rctf-name">Tâche</div><div class="rctf-desc">Qu'est-ce qu'il doit faire exactement ? Actions précises et numérotées.</div></div>
+        <div class="rctf-cell"><div class="rctf-letter">F</div><div class="rctf-name">Format</div><div class="rctf-desc">Comment structurer la réponse ? Sections, bullets, longueur max, ton attendu.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="div-lbl"><span>Exercice pratique — Tâches & Réponses</span></div>
+
+  <div class="section-card">
+    <div class="section-head">
+      <span class="section-ico">🛠️</span>
+      <div><div class="section-label">Exercice pratique</div><div class="section-title">6 tâches à réaliser</div></div>
+    </div>
+    <div class="section-body">
+
+      <div class="task-block">
+        <div class="task-num">Tâche 01</div>
+        <div class="task-label"><span class="task-arrow">→</span>Prends le prompt de veille du Jour 1</div>
+        <div class="task-answer">
+          <div class="answer-tag"><svg viewBox="0 0 10 10" style="width:10px;height:10px;"><path d="M1 5l3 3 5-5" stroke="#22c55e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>RÉPONSE VALIDÉE</div>
+          <div class="answer-body">Reprendre exactement le prompt validé du Jour 1 :
+
+<span class="hl">"Tu es un assistant de veille commerciale expert. Je m'apprête à rencontrer [ENTREPRISE] dans le secteur [SECTEUR]. Génère : 1. Résumé activité (3 lignes max) 2. 3 problèmes que je pourrais résoudre 3. Angle d'accroche recommandé 4. 2 questions à poser absolument. Sois concis. Orienté résultat. Pas de blabla."</span>
+
+<span class="dim">Ce prompt de base sera la matière première qu'on va retravailler avec RCTF.</span></div>
+        </div>
+      </div>
+
+      <div class="task-block">
+        <div class="task-num">Tâche 02</div>
+        <div class="task-label"><span class="task-arrow">→</span>Identifie les 4 composantes RCTF manquantes</div>
+        <div class="task-answer">
+          <div class="answer-tag"><svg viewBox="0 0 10 10" style="width:10px;height:10px;"><path d="M1 5l3 3 5-5" stroke="#22c55e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>RÉPONSE VALIDÉE</div>
+          <div class="answer-body">Analyse du prompt Jour 1 avec le prisme RCTF :
+
+<strong>R — Rôle</strong> : ✓ Présent ("assistant de veille commerciale expert")
+   → Mais trop générique. Manque : l'ancienneté, la spécialité (B2B, SaaS, PME…)
+
+<strong>C — Contexte</strong> : ⚠ Partiel ([ENTREPRISE] et [SECTEUR] seulement)
+   → Manque : CA estimé, taille, décideur, ancienneté, concurrents, objectif du RDV
+
+<strong>T — Tâche</strong> : ✓ Présente (4 points numérotés)
+   → Correcte mais pourrait être plus précise sur les actions attendues
+
+<strong>F — Format</strong> : ⚠ Partiel ("3 lignes max" pour un seul point)
+   → Manque : format global (bullets, sections nommées), longueur totale, ton attendu</div>
+        </div>
+      </div>
+
+      <div class="task-block">
+        <div class="task-num">Tâche 03</div>
+        <div class="task-label"><span class="task-arrow">→</span>Réécris-le en appliquant strictement RCTF</div>
+        <div class="task-answer">
+          <div class="answer-tag"><svg viewBox="0 0 10 10" style="width:10px;height:10px;"><path d="M1 5l3 3 5-5" stroke="#22c55e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>RÉPONSE VALIDÉE — "Meilleur Prompt Jour 2"</div>
+          <div class="answer-body">C'est exactement le prompt RCTF validé de ta session :
+
+<span class="hl">RÔLE : Tu es mon assistant expert commercial.</span>
+
+<span class="hl">CONTEXTE : J'ai un rendez-vous prochainement avec l'entreprise [NOM]. C'est une [TAILLE] personnes dans le [SECTEUR]. Aujourd'hui, sa mission est de [MISSION] et ses concurrents sont [CONCURRENTS]. Dirigée par [DÉCIDEUR], ça fait [ANCIENNETÉ] qu'elle est sur le marché.</span>
+
+<span class="hl">TÂCHE : J'aimerais avoir une fiche générique de 5 points essentiels à connaître qui puisse s'appliquer à tout type d'entreprises dans tous secteurs afin de réussir mes RDV.</span>
+
+<span class="hl">FORMAT : Structure moi une fiche claire en nommant les titres avec des explications qui y répondent. Le nom de l'entreprise doit se trouver au début de chaque fiche et le nom de chaque décideur doit s'y trouver ainsi que tous les points ci-dessus.</span></div>
+        </div>
+      </div>
+
+      <div class="task-block">
+        <div class="task-num">Tâche 04</div>
+        <div class="task-label"><span class="task-arrow">→</span>Compare les deux réponses côte à côte</div>
+        <div class="task-answer">
+          <div class="answer-tag"><svg viewBox="0 0 10 10" style="width:10px;height:10px;"><path d="M1 5l3 3 5-5" stroke="#22c55e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>RÉPONSE VALIDÉE</div>
+          <div class="answer-body"><strong>Prompt Jour 1 (sans RCTF complet) :</strong>
+→ Fiche correcte mais incomplète
+→ Pas de nom de décideur dans le document
+→ Format libre = réponse non structurée
+→ Utilisable à 40% directement en RDV
+
+<strong>Prompt Jour 2 (RCTF complet) :</strong>
+→ Fiche avec nom d'entreprise en titre, décideur nommé à chaque section
+→ 5 points structurés avec titres explicites
+→ Format imposé = cohérence d'une fiche à l'autre
+→ Utilisable à 95% directement en RDV — copier-coller dans ta note de RDV
+
+<span class="hl">Gain mesurable :</span> Même info de départ, qualité multipliée par 2,5. C'est ça la puissance de RCTF.</div>
+        </div>
+      </div>
+
+      <div class="task-block">
+        <div class="task-num">Tâche 05</div>
+        <div class="task-label"><span class="task-arrow">→</span>Crée 3 variations pour 3 secteurs différents</div>
+        <div class="task-answer">
+          <div class="answer-tag"><svg viewBox="0 0 10 10" style="width:10px;height:10px;"><path d="M1 5l3 3 5-5" stroke="#22c55e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>RÉPONSE VALIDÉE</div>
+          <div class="answer-body"><strong>Variation 1 — Immobilier :</strong>
+Remplacer [SECTEUR] → "immobilier résidentiel" / [TAILLE] → "15 agents" / [MISSION] → "commercialiser des programmes neufs" / [DÉCIDEUR] → directeur d'agence
+
+<strong>Variation 2 — Restauration :</strong>
+Remplacer [SECTEUR] → "restauration rapide franchise" / [TAILLE] → "30 employés" / [MISSION] → "opérer 2 restaurants franchisés" / [DÉCIDEUR] → gérant-franchisé
+
+<strong>Variation 3 — Cabinet RH :</strong>
+Remplacer [SECTEUR] → "conseil RH et recrutement" / [TAILLE] → "12 consultants" / [MISSION] → "recruter des profils tech et finance" / [DÉCIDEUR] → directeur associé
+
+<span class="dim">La puissance du template RCTF : un seul prompt, infinité de cas d'usage. C'est ça que tu vends à tes clients.</span></div>
+        </div>
+      </div>
+
+      <div class="task-block">
+        <div class="task-num">Tâche 06</div>
+        <div class="task-label"><span class="task-arrow">→</span>Documente tes meilleurs prompts dans Notion</div>
+        <div class="task-answer">
+          <div class="answer-tag"><svg viewBox="0 0 10 10" style="width:10px;height:10px;"><path d="M1 5l3 3 5-5" stroke="#22c55e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>RÉPONSE VALIDÉE</div>
+          <div class="answer-body">Structure Notion recommandée pour ta bibliothèque de prompts :
+
+<span class="hl">Page "AGENTIA — Bibliothèque Prompts"</span>
+
+┌─ 📁 Veille commerciale
+│   ├─ Prompt Jour 1 (veille pré-RDV v1)
+│   └─ Prompt Jour 2 (RCTF complet v1)
+│
+├─ 📁 Templates par secteur
+│   ├─ Immobilier
+│   ├─ Restauration
+│   └─ Cabinet RH
+│
+└─ 📁 À tester
+    └─ Idées de variations
+
+<strong>Pour chaque prompt :</strong> nom, date de création, cas d'usage, score de satisfaction (1-5), notes d'amélioration.
+
+<span class="dim">Cette bibliothèque est un actif commercial : tu peux la montrer à un prospect comme preuve de méthode.</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="div-lbl"><span>Mini-Agent à construire</span></div>
+  <div class="section-card">
+    <div class="section-head">
+      <span class="section-ico">🤖</span>
+      <div><div class="section-label">Mini-Agent</div><div class="section-title">Premier template commercial réutilisable</div></div>
+    </div>
+    <div class="section-body">
+      <div class="prompt-wrap">
+        <div class="prompt-tag">// PROMPT RCTF VALIDÉ — Template commercial universel</div>
+        <button class="copybtn" onclick="copyTxt(this,'p1')">COPIER</button>
+        <div class="prompt-body" id="p1">RÔLE : Tu es un consultant commercial B2B senior, 15 ans d'expérience.
+CONTEXTE : Je prépare un RDV avec [NOM], [POSTE] chez [ENTREPRISE], secteur [SECTEUR], CA estimé [CA€].
+TÂCHE : Génère une stratégie d'approche avec : angle d'accroche, 3 pain points probables, proposition de valeur adaptée, 3 objections anticipées + réponses.
+FORMAT : Sections claires, bullet points, max 400 mots. Orienté closing.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="div-lbl"><span>Cas réel d'entreprise</span></div>
+  <div class="section-card">
+    <div class="section-head">
+      <span class="section-ico">🏢</span>
+      <div><div class="section-label">Business Case</div><div class="section-title">Cabinet de recrutement — 10 à 15 consultants</div></div>
+    </div>
+    <div class="section-body">
+      <div class="biz-box">
+        <div class="biz-price">Setup 1 200€ + 400€/mois</div>
+        <div class="biz-det">50 RDV/mois × 45 min de préparation manuelle = <strong style="color:#f0ebe3">37h perdues par mois</strong>. Avec des prompts RCTF automatisés, 5 min par brief.<br><br>32h récupérées × 80€/h consultant = <strong style="color:#ff6b1a">2 560€/mois de valeur créée</strong>. Rentabilisé en 2 semaines.<br><br>Argument de vente : "Vos consultants passent leur temps à chercher des infos. Avec mon système, ils arrivent en RDV déjà préparés en 5 minutes — pas 45."</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="div-lbl"><span>Résultats attendus — Livrables validés</span></div>
+  <div class="section-card">
+    <div class="section-head">
+      <span class="section-ico">✅</span>
+      <div><div class="section-label">Résultats attendus</div><div class="section-title">4 livrables à avoir produits</div></div>
+    </div>
+    <div class="section-body">
+      <div class="livrable-list">
+        <div class="livrable"><span class="livrable-n">01</span><div><strong style="color:var(--white);display:block;margin-bottom:4px;">Template RCTF finalisé avec variables</strong>Prompt complet avec [CROCHETS] pour tous les champs variables : NOM, POSTE, ENTREPRISE, SECTEUR, CA, TAILLE, MISSION, DÉCIDEUR, ANCIENNETÉ.</div></div>
+        <div class="livrable"><span class="livrable-n">02</span><div><strong style="color:var(--white);display:block;margin-bottom:4px;">3 exemples testés avant/après RCTF</strong>Pour 3 secteurs différents, avec capture ou note de la différence de qualité constatée.</div></div>
+        <div class="livrable"><span class="livrable-n">03</span><div><strong style="color:var(--white);display:block;margin-bottom:4px;">Bibliothèque de prompts Jour 2 dans Notion</strong>Page Notion structurée avec tes 2 meilleurs prompts (J1 + J2), organisée par cas d'usage.</div></div>
+        <div class="livrable"><span class="livrable-n">04</span><div><strong style="color:var(--white);display:block;margin-bottom:4px;">Prompt de correction envoyé dans le chat Claude</strong>Validation obtenue → passage au Jour 3 débloqué.</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-txt">Session 02 / 120 — Validée ✓<br>Phase 1 — Fondamentaux IA</div>
+  <div class="footer-logo">AGENT<span>IA</span></div>
+</div>
+
+<script>
+function copyTxt(btn,id){
+  const txt=document.getElementById(id).textContent.trim();
+  navigator.clipboard.writeText(txt).then(()=>{btn.textContent='COPIÉ ✓';setTimeout(()=>btn.textContent='COPIER',2500);});
+}
+</script>
+</body>
+</html>

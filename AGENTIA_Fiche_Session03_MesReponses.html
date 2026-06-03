@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGENTIA — Fiche Session 03 — Mes Réponses</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--bg2:#111111;--bg3:#1a1a1a;--orange:#ff6b1a;--orange2:#ff8c42;--orange3:#ffad75;--white:#f0ebe3;--dim:#555555;--mid:#888888;--brd:#222222;--brd2:#333333;--green:#22c55e;--red:#ef4444;--amber:#f59e0b;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;min-height:100vh;padding:0 0 80px;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.35;}
+.hdr{background:rgba(10,10,10,.96);border-bottom:1px solid var(--brd);padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);}
+.hdr-brand{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;display:flex;align-items:center;gap:10px;}
+.hdr-brand span{color:var(--orange);}
+.hdr-tag{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--dim);border:1px solid var(--brd2);padding:4px 10px;border-radius:3px;}
+.hero{padding:52px 40px 40px;border-bottom:1px solid var(--brd);max-width:960px;margin:0 auto;}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--orange);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--orange);}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,6vw,72px);line-height:.95;letter-spacing:-1px;margin-bottom:14px;}
+.hero-title em{color:var(--orange);font-style:normal;}
+.hero-sub{color:var(--mid);font-size:14px;line-height:1.7;max-width:540px;margin-bottom:28px;}
+.hero-badges{display:flex;gap:10px;flex-wrap:wrap;}
+.badge{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;border-radius:4px;padding:5px 12px;}
+.badge-orange{background:var(--orange);color:#000;font-weight:600;}
+.badge-outline{border:1px solid var(--brd2);color:var(--dim);}
+.badge-green{background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);color:var(--green);}
+.wrap{max-width:960px;margin:0 auto;padding:0 40px;}
+.section-card{margin-top:32px;background:var(--bg2);border:1px solid var(--brd2);border-radius:12px;overflow:hidden;}
+.section-head{padding:22px 28px 18px;border-bottom:1px solid var(--brd);display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;}
+.section-head::after{content:'';position:absolute;top:0;right:0;width:160px;height:100%;background:linear-gradient(90deg,transparent,rgba(255,107,26,.04));pointer-events:none;}
+.section-ico{font-size:20px;}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2.5px;color:var(--orange);text-transform:uppercase;}
+.section-title{font-size:15px;font-weight:600;color:var(--white);}
+.section-body{padding:24px 28px;}
+.task-block{margin-bottom:20px;}
+.task-block:last-child{margin-bottom:0;}
+.task-num{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.task-num::after{content:'';flex:1;height:1px;background:var(--brd);}
+.task-label{display:flex;align-items:flex-start;gap:10px;padding:12px 16px;background:rgba(255,107,26,.04);border:1px solid rgba(255,107,26,.1);border-radius:6px;font-size:13px;color:var(--mid);line-height:1.7;margin-bottom:10px;}
+.task-arrow{color:var(--orange);font-family:'JetBrains Mono',monospace;font-size:11px;margin-top:2px;flex-shrink:0;}
+.task-answer{background:#050505;border:1px solid var(--brd2);border-left:3px solid var(--green);border-radius:6px;padding:16px 18px;}
+.answer-tag{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--green);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.answer-body{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--orange3);line-height:1.8;white-space:pre-wrap;}
+.answer-body strong{color:var(--white);font-weight:600;}
+.answer-body .hl{color:var(--green);}
+.answer-body .dim{color:var(--mid);}
+.modes-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px;}
+.mode-cell{background:rgba(255,107,26,.06);border:1px solid rgba(255,107,26,.15);border-radius:6px;padding:14px 16px;}
+.mode-name{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;color:var(--orange);text-transform:uppercase;margin-bottom:6px;}
+.mode-desc{font-size:12px;color:var(--mid);line-height:1.6;}
+.prompt-wrap{background:#050505;border:1px solid var(--brd2);border-left:3px solid var(--orange);border-radius:6px;padding:18px;margin-top:4px;position:relative;}
+.prompt-tag{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--dim);text-transform:uppercase;margin-bottom:10px;}
+.prompt-body{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--orange3);line-height:1.9;white-space:pre-wrap;}
+.copybtn{position:absolute;top:10px;right:10px;background:rgba(255,107,26,.1);border:1px solid rgba(255,107,26,.2);border-radius:4px;color:var(--orange);font-family:'JetBrains Mono',monospace;font-size:9px;padding:3px 8px;cursor:pointer;letter-spacing:1px;transition:all .2s;}
+.copybtn:hover{background:rgba(255,107,26,.2);}
+.biz-box{background:rgba(255,107,26,.06);border:1px solid rgba(255,107,26,.15);border-radius:8px;padding:18px;margin-top:6px;}
+.biz-price{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;color:var(--orange);margin-bottom:6px;}
+.biz-det{font-size:12px;color:var(--mid);line-height:1.7;}
+.livrable-list{display:flex;flex-direction:column;gap:10px;margin-top:4px;}
+.livrable{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:rgba(34,197,94,.04);border:1px solid rgba(34,197,94,.12);border-radius:6px;font-size:13px;color:var(--mid);line-height:1.6;}
+.livrable-n{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--green);font-weight:600;flex-shrink:0;min-width:20px;}
+.div-lbl{display:flex;align-items:center;gap:14px;margin:32px 0 0;}
+.div-lbl span{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2.5px;color:var(--dim);text-transform:uppercase;white-space:nowrap;}
+.div-lbl::before,.div-lbl::after{content:'';flex:1;height:1px;background:var(--brd);}
+.footer{max-width:960px;margin:48px auto 0;padding:0 40px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--brd);padding-top:24px;}
+.footer-txt{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim);}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;color:var(--dim);}
+.footer-logo span{color:var(--orange);}
+@media(max-width:640px){.hdr{padding:0 20px;}.hero,.wrap{padding-left:20px;padding-right:20px;}.section-body{padding:18px 20px;}.modes-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-brand">
+    <svg width="28" height="28" viewBox="0 0 36 36" fill="none"><polygon points="18,2 33,10 33,26 18,34 3,26 3,10" fill="none" stroke="#ff6b1a" stroke-width="1.5" opacity=".5"/><circle cx="18" cy="18" r="3" fill="#ff6b1a"/><line x1="18" y1="5" x2="18" y2="15" stroke="#ff6b1a" stroke-width="1.5" opacity=".7"/><line x1="18" y1="21" x2="18" y2="31" stroke="#ff6b1a" stroke-width="1.5" opacity=".7"/></svg>
+    AGENT<span>IA</span>
+  </div>
+  <div class="hdr-tag">FICHE RÉCAP — SESSION 03</div>
+</div>
+
+<div class="hero">
+  <div class="eyebrow">Bootcamp Consultant IA — Phase 1</div>
+  <div class="hero-title">CLAUDE — CHAT,<br><em>PROJECTS &</em><br>INSTRUCTIONS SYSTÈME</div>
+  <p class="hero-sub">Comprendre l'écosystème Claude pour l'utiliser comme un pro. Configurer ton espace de travail personnel pour les 120 jours à venir.</p>
+  <div class="hero-badges">
+    <span class="badge badge-orange">JOUR 03 / 120</span>
+    <span class="badge badge-outline">PHASE 1 — FONDAMENTAUX</span>
+    <span class="badge badge-green">✓ SESSION VALIDÉE</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- OBJECTIF -->
+  <div class="section-card">
+    <div class="section-head">
+      <span class="section-ico">🎯</span>
+      <div><div class="section-label">Objectif du jour</div><div class="section-title">Maîtriser les 3 modes Claude</div></div>
+    </div>
+    <div class="section-body">
+      <div class="answer-body">Maîtriser les différents modes Claude et configurer ton espace de travail personnel pour les 120 jours.</div>
+      <div class="modes-grid">
+        <div class="mode-cell"><div class="mode-name">Chat libre</div><div class="mode-desc">Conversations libres, tests rapides, brainstorming. Pas de mémoire entre sessions.</div></div>
+        <div class="mode-cell"><div class="mode-name">Projects</div><div class="mode-desc">Mémoire persistante + fichiers de référence. Claude se souvient du contexte.</div></div>
+        <div class="mode-cell"><div class="mode-name">Instructions système</div><div class="mode-desc">Tu configures Claude une fois, il se comporte toujours comme tu veux dans ce Project.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="div-lbl"><span>Exercice pratique — Tâches & Réponses</span></div>
+
+  <!-- EXERCICE PRATIQUE -->
+  <div class="section-card">
+    <div class="section-head">
+      <span class="section-ico">🛠️</span>
+      <div><div class="section-label">Exercice pratique</div><div class="section-title">5 tâches réalisées</div></div>
+    </div>
+    <div class="section-body">
+
+      <div class="task-block">
+        <div class="task-num">Tâche 01</div>
+        <div class="task-label"><span class="task-arrow">→</span>Crée un Project Claude nommé "AGENTIA — Bootcamp"</div>
+        <div class="task-answer">
+          <div class="answer-tag"><svg viewBox="0 0 10 10" style="width:10px;height:10px;"><path d="M1 5l3 3 5-5" stroke="#22c55e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>RÉPONSE VALIDÉE</div>
+          <div class="answer-body"><span class="hl">✓ Projet créé et nommé "AGENTIA — BOOTCAMP"</span>
+
+J'ai créé le Project directement dans Claude.ai avec mes propres instructions personnalisées et mes fichiers issus des sessions antérieures (Jours 1 et 2) déjà chargés dedans.
+
+<strong>Ce que j'ai observé :</strong>
+Dans le Project, chaque conversation créée s'enregistre comme une fenêtre indépendante.
+Je peux donc en créer plusieurs sur le même thème, toutes connectées aux mêmes infos déjà renseignées.
+
+<span class="dim">Le Project est opérationnel et prêt pour les 120 jours.</span></div>
+        </div>
+      </div>
+
+      <div class="task-block">
+        <div class="task-num">Tâche 02</div>
+        <div class="task-label"><span class="task-arrow">→</span>Rédige tes instructions système</div>
+        <div class="task-answer">
+          <div class="answer-tag"><svg viewBox="0 0 10 10" style="width:10px;height:10px;"><path d="M1 5l3 3 5-5" stroke="#22c55e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>RÉPONSE VALIDÉE — Instructions système personnalisées</div>
+          <div class="answer-body">Instructions rédigées et enregistrées dans les paramètres du Project.
+
+<strong>Ce que j'ai configuré :</strong>
+Mes instructions définissent clairement mon objectif (devenir consultant IA), mon niveau actuel, et les règles de comportement que Claude doit respecter dans toutes mes conversations au sein du Project.
+
+<span class="hl">Résultat observé :</span> Claude ne pose pas de questions inutiles. Il ne demande pas de suggestions pour savoir comment m'aider. Il agit directement, car il sait déjà tout ce dont il a besoin.
+
+<span class="dim">C'est la différence fondamentale avec le Chat classique : ici, Claude est déjà briefé en permanence.</span></div>
+        </div>
+      </div>
+
+      <div class="task-block">
+        <div class="task-num">Tâche 03</div>
+        <div class="task-label"><span class="task-arrow">→</span>Upload tes meilleurs prompts des jours 1 et 2</div>
+        <div class="task-answer">
+          <div class="answer-tag"><svg viewBox="0 0 10 10" style="width:10px;height:10px;"><path d="M1 5l3 3 5-5" stroke="#22c55e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>RÉPONSE VALIDÉE</div>
+          <div class="answer-body"><strong>Fichiers chargés dans le Project :</strong>
+→ MEILLEUR_PROMPT_JOUR_1.docx — Prompt de veille pré-RDV (assistant commercial, fiche 5 points clés)
+→ MEILLEUR_PROMPT_JOUR_2.docx — Template RCTF commercial avec variables [NOM], [SECTEUR], [DÉCIDEUR]…
+
+<span class="hl">Ces fichiers sont maintenant accessibles à Claude dans toutes les conversations du Project.</span>
+
+<span class="dim">Claude peut y faire référence et les améliorer au fil des sessions.</span></div>
+        </div>
+      </div>
+
+      <div class="task-block">
+        <div class="task-num">Tâche 04</div>
+        <div class="task-label"><span class="task-arrow">→</span>Teste une conversation dans le Project vs Chat classique</div>
+        <div class="task-answer">
+          <div class="answer-tag"><svg viewBox="0 0 10 10" style="width:10px;height:10px;"><path d="M1 5l3 3 5-5" stroke="#22c55e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>RÉPONSE VALIDÉE — Comparaison effectuée</div>
+          <div class="answer-body"><strong>Résultat après comparaison avec le même prompt :</strong>
+
+<span class="hl">Chat classique :</span>
+Chatbot sans réelle structure ni direction claire. Les réponses sont génériques, sans orientation spécifique vers mon objectif de consultant IA.
+
+<span class="hl">Project AGENTIA :</span>
+Le résultat est nettement plus structuré. Claude prend en considération toutes les informations déjà entrées — mon objectif, mon niveau, mes règles. Il répond en sachant qui je suis et où je veux aller.
+
+<strong>Conclusion personnelle :</strong>
+"Le Project sait déjà tout. Il ne pose pas de questions, ne propose pas de suggestions pour savoir comment m'aider — il agit directement."</div>
+        </div>
+      </div>
+
+      <div class="task-block">
+        <div class="task-num">Tâche 05</div>
+        <div class="task-label"><span class="task-arrow">→</span>Observe comment Claude adapte ses réponses avec le contexte</div>
+        <div class="task-answer">
+          <div class="answer-tag"><svg viewBox="0 0 10 10" style="width:10px;height:10px;"><path d="M1 5l3 3 5-5" stroke="#22c55e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>RÉPONSE VALIDÉE</div>
+          <div class="answer-body"><strong>Ce que j'ai observé concrètement :</strong>
+
+<span class="hl">1. Structure :</span> Les réponses dans le Project sont plus structurées car Claude intègre le contexte complet que je lui ai fourni.
+
+<span class="hl">2. Direction :</span> Claude ne part pas dans tous les sens. Il reste aligné sur mon objectif consultant IA — pas comme un chatbot généraliste.
+
+<span class="hl">3. Fenêtres de conversation :</span> Chaque conversation dans le Project s'enregistre comme une fenêtre indépendante. Je peux en créer plusieurs sur des thèmes liés, toutes connectées aux mêmes informations.
+
+<span class="hl">4. Autonomie :</span> Claude ne demande pas "comment puis-je vous aider ?". Il sait. Il agit.
+
+<span class="dim">C'est ça la valeur d'un Project bien configuré : un collaborateur IA qui reste aligné sur ta mission, pas un outil généraliste qui dit oui à tout.</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="div-lbl"><span>Mini-Agent à construire</span></div>
+
+  <!-- MINI-AGENT -->
+  <div class="section-card">
+    <div class="section-head">
+      <span class="section-ico">🤖</span>
+      <div><div class="section-label">Mini-Agent</div><div class="section-title">Espace de travail Claude professionnel configuré</div></div>
+    </div>
+    <div class="section-body">
+      <div class="answer-body"><strong>Les 3 composantes du livrable :</strong>
+
+<span class="hl">1. Instructions système personnalisées</span>
+   Rédigées, enregistrées dans le Project AGENTIA — BOOTCAMP, testées. Claude répond différemment qu'avant.
+
+<span class="hl">2. Templates de prompts chargés</span>
+   Jours 1 et 2 disponibles dans le Project, accessibles à Claude à tout moment.
+
+<span class="hl">3. Contexte consultant IA défini</span>
+   Claude sait qui je suis, où j'en suis, et où je veux aller dans 120 jours.
+
+<span class="dim">Ce setup est aussi un produit vendable : "Configuration de votre espace Claude Pro" = 600€ de setup pour un client. 2h de travail pour moi.</span>
+      </div>
+      <div style="margin-top:16px;">
+        <div class="prompt-wrap">
+          <div class="prompt-tag">// MEILLEUR PROMPT JOUR 3 — Instructions Système</div>
+          <button class="copybtn" onclick="copyTxt(this,'p1')">COPIER</button>
+          <div class="prompt-body" id="p1">Tu es mon expert coach IA personnel en ligne.
+
+MON objectif : DEVENIR consultant IA en maîtrisant des agents IA commerciaux et de productivité pour les entreprises. Maîtriser l'étape 4 des 4 phases du processus d'apprentissage à savoir "la compétence inconsciente". Je veux qu'au moment d'un entretien avec un chef d'entreprise souhaitant voir mon offre, je veux être tellement serein car je maîtrise le sujet.
+
+Ta tâche sera de me programmer une plate-forme d'e-learning évolutive nommée AGENTIA - BOOTCAMP. Les sessions de pratiques se feront en 5 phases :
+- les fondamentaux
+- automatisation
+- agents IA
+- cas réels
+- branding & vente
+
+Chaque session comprendra un exo pratique avec des tâches. Une notion de mini-agent à construire. En fonction des sessions de travail des cas réels d'entreprises ainsi que le résultat attendu.
+
+Pour les systèmes développés, sans API externe, je souhaite que tu y intègres :
+- un compte à rebours d'1H30 au moment où je lancerai la session. Le compte passe du vert au jaune au rouge en fonction des minutes. Si je ne valide pas la session avant sa fin, intègre un système qui bloque automatiquement l'interface jusqu'au lendemain.
+- un système de connexion avec nom d'utilisateur/mot de passe
+- un % de progression
+- un système de correction intégré directement dans l'interface afin que je puisse savoir quelles sont mes erreurs et où je dois m'améliorer
+- un système d'évolution sous forme de jeu vidéo. Je déverrouille une session à chaque session validée avant la fin du temps imparti.
+
+Sois concis, direct et structuré. Génères le moi en fichier word.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="div-lbl"><span>Cas réel d'entreprise</span></div>
+
+  <!-- CAS RÉEL -->
+  <div class="section-card">
+    <div class="section-head">
+      <span class="section-ico">🏢</span>
+      <div><div class="section-label">Business Case</div><div class="section-title">Service "Setup Claude Pro"</div></div>
+    </div>
+    <div class="section-body">
+      <div class="biz-box">
+        <div class="biz-price">600€ de setup</div>
+        <div class="biz-det">Configurer un Project Claude Pro pour un consultant ou une TPE/PME = <strong style="color:#f0ebe3">2h de travail</strong> pour toi = 600€ facturés.<br><br><strong style="color:#f0ebe3">Valeur client calculée :</strong> 2h/jour économisées × 220 jours ouvrés × 50€/h = <strong style="color:#ff6b1a">22 000€/an de valeur créée</strong>.<br>Ton service à 600€ vaut 36x son prix sur 1 an.<br><br>C'est la première offre que tu peux vendre dès le Jour 3 : simple, concrète, ROI évident. Aucun outil tiers nécessaire — juste Claude et une bonne configuration.</div>
+      </div>
+      <div style="margin-top:16px;">
+        <div class="answer-tag" style="margin-bottom:12px;"><svg viewBox="0 0 10 10" style="width:10px;height:10px;fill:none;"><path d="M1 5l3 3 5-5" stroke="#22c55e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>CE QUE TU LIVRES AU CLIENT POUR 600€</div>
+        <div class="answer-body">→ 1 Project Claude configuré avec instructions système sur mesure
+→ 5 à 10 prompts templates adaptés à son métier
+→ Formation de 30 min à l'utilisation
+→ Document de référence PDF avec ses prompts validés
+→ 1 mois de support par email
+
+<span class="dim">C'est un produit. Pas une prestation floue. Un produit avec une liste de livrables clairs.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="div-lbl"><span>Résultats attendus — Livrables validés</span></div>
+
+  <!-- LIVRABLES -->
+  <div class="section-card">
+    <div class="section-head">
+      <span class="section-ico">✅</span>
+      <div><div class="section-label">Résultats attendus</div><div class="section-title">4 livrables produits</div></div>
+    </div>
+    <div class="section-body">
+      <div class="livrable-list">
+        <div class="livrable"><span class="livrable-n">01</span><div><strong style="color:var(--white);display:block;margin-bottom:4px;">Project Claude AGENTIA — BOOTCAMP configuré ✓</strong>Project créé sur Claude.ai avec mes propres instructions personnalisées et les fichiers des sessions J1 et J2 déjà chargés.</div></div>
+        <div class="livrable"><span class="livrable-n">02</span><div><strong style="color:var(--white);display:block;margin-bottom:4px;">Instructions système rédigées et testées ✓</strong>Enregistrées dans les paramètres du Project. Différence de comportement observée et notée après comparaison avec le Chat classique.</div></div>
+        <div class="livrable"><span class="livrable-n">03</span><div><strong style="color:var(--white);display:block;margin-bottom:4px;">Mes 3 meilleurs prompts chargés ✓</strong>Prompt veille pré-RDV (J1), template RCTF commercial avec variables (J2), instructions système J3 — tous disponibles dans le Project.</div></div>
+        <div class="livrable"><span class="livrable-n">04</span><div><strong style="color:var(--white);display:block;margin-bottom:4px;">Prompt de correction envoyé dans le chat Claude ✓</strong>Validation obtenue → Session 3 validée → Jour 4 débloqué.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="div-lbl"><span>Ma synthèse personnelle</span></div>
+
+  <!-- SYNTHÈSE PERSO -->
+  <div class="section-card">
+    <div class="section-head">
+      <span class="section-ico">📝</span>
+      <div><div class="section-label">Retour de session</div><div class="section-title">Ce que j'ai compris et retenu</div></div>
+    </div>
+    <div class="section-body">
+      <div class="task-answer">
+        <div class="answer-tag"><svg viewBox="0 0 10 10" style="width:10px;height:10px;"><path d="M1 5l3 3 5-5" stroke="#22c55e" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>ANALYSE PERSONNELLE — SESSION 03</div>
+        <div class="answer-body"><span class="hl">Ce que j'ai fait :</span>
+J'ai créé un projet nommé AGENTIA - BOOTCAMP avec mes propres instructions personnalisées ainsi que mes fichiers venant de sessions antérieures.
+
+<span class="hl">Ce que j'ai observé — Chat classique vs Project :</span>
+Après avoir comparé un prompt personnalisé entre un chat classique et le Project, j'ai pu en déduire que le résultat généré issu du prompt est plus structuré car il a pris en considération toutes les informations déjà rentrées. Le chat classique est uniquement un chatbot sans réelle structure ni de direction claire.
+
+<span class="hl">Découverte clé sur les fenêtres de conversation :</span>
+Dans le Project, la conversation créée s'est enregistrée comme une fenêtre. Je peux donc en créer plusieurs sur le même thème du sujet en lien avec les infos rentrées.
+
+<span class="hl">Ce qui m'a le plus marqué :</span>
+<strong>Le Project sait déjà tout.</strong> Il ne pose pas de questions ni de suggestions pour en savoir plus sur la manière dont il va pouvoir m'aider. Il agit directement.
+
+<span class="dim">Conclusion : un Project bien configuré = un collaborateur IA qui est déjà briefé, aligné, et opérationnel. C'est exactement ce que je vends à mes futurs clients.</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-txt">Session 03 / 120 — Validée ✓<br>Phase 1 — Fondamentaux IA</div>
+  <div class="footer-logo">AGENT<span>IA</span></div>
+</div>
+
+<script>
+function copyTxt(btn,id){
+  const txt=document.getElementById(id).textContent.trim();
+  navigator.clipboard.writeText(txt).then(()=>{btn.textContent='COPIÉ ✓';setTimeout(()=>btn.textContent='COPIER',2500);});
+}
+</script>
+</body>
+</html>
