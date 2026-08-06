@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGENTIA — Guide Make · Session 05</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#07070a; --bg2:#0e0e12; --bg3:#15151a; --bg4:#1c1c23;
+  --brd:#1f1f28; --brd2:#2b2b38;
+  --white:#ede9e0; --mid:#7f7c78; --dim:#4a4745;
+  --make:#6f4aff; --make2:#9b7fff; --make3:#c4b0ff;
+  --make-d:rgba(111,74,255,.1); --make-b:rgba(111,74,255,.25);
+  --green:#3ecf8e; --green-d:rgba(62,207,142,.08); --green-b:rgba(62,207,142,.18);
+  --amber:#f5a623; --amber-d:rgba(245,166,35,.08); --amber-b:rgba(245,166,35,.2);
+  --red:#ef4444; --red-d:rgba(239,68,68,.08); --red-b:rgba(239,68,68,.2);
+  --blue:#4a9eff; --blue-d:rgba(74,158,255,.08); --blue-b:rgba(74,158,255,.2);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.65;min-height:100vh;}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:100;background:rgba(7,7,10,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--brd);padding:0 44px;}
+.hdr-inner{max-width:900px;margin:0 auto;height:54px;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:4px;}
+.logo em{color:var(--make2);font-style:normal;}
+.hdr-pills{display:flex;gap:8px;}
+.pill{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--brd2);border-radius:4px;padding:3px 10px;color:var(--dim);}
+.pill.lit{border-color:var(--make-b);color:var(--make2);}
+
+/* HERO */
+.hero{max-width:900px;margin:0 auto;padding:52px 44px 40px;border-bottom:1px solid var(--brd);}
+.eyebrow{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--make2);display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+.eyebrow::before{content:'';width:20px;height:1px;background:var(--make2);}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,6vw,64px);line-height:.92;margin-bottom:14px;}
+.hero h1 em{color:var(--make2);font-style:normal;}
+.hero-sub{font-size:13px;color:var(--mid);max-width:500px;line-height:1.75;margin-bottom:24px;}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;}
+.htag{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;border-radius:4px;padding:4px 10px;}
+.ht-ok{background:var(--green-d);border:1px solid var(--green-b);color:var(--green);}
+.ht-ko{background:var(--red-d);border:1px solid var(--red-b);color:var(--red);}
+.ht-m{background:var(--make-d);border:1px solid var(--make-b);color:var(--make2);}
+
+/* WRAP */
+.wrap{max-width:900px;margin:0 auto;padding:0 44px 80px;}
+
+/* SECTION */
+.section{padding:44px 0 0;}
+.sec-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--dim);margin-bottom:20px;display:flex;align-items:center;gap:12px;}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--brd);}
+
+/* STATUS TRACKER */
+.tracker{display:flex;flex-direction:column;gap:8px;margin-bottom:28px;}
+.track-item{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:8px;border:1px solid var(--brd2);background:var(--bg2);}
+.track-item.done{border-color:var(--green-b);background:var(--green-d);}
+.track-item.blocked{border-color:var(--red-b);background:var(--red-d);}
+.track-item.partial{border-color:var(--amber-b);background:var(--amber-d);}
+.track-ico{font-size:16px;flex-shrink:0;width:24px;text-align:center;}
+.track-body{flex:1;}
+.track-title{font-size:13px;font-weight:500;color:var(--white);margin-bottom:2px;}
+.track-desc{font-size:11px;color:var(--mid);line-height:1.6;}
+.track-badge{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;border-radius:4px;padding:3px 10px;flex-shrink:0;}
+.track-item.done .track-badge{background:var(--green-d);color:var(--green);border:1px solid var(--green-b);}
+.track-item.blocked .track-badge{background:var(--red-d);color:var(--red);border:1px solid var(--red-b);}
+.track-item.partial .track-badge{background:var(--amber-d);color:var(--amber);border:1px solid var(--amber-b);}
+
+/* STEP CARD */
+.step-card{background:var(--bg2);border:1px solid var(--brd2);border-radius:12px;overflow:hidden;margin-bottom:16px;}
+.step-head{background:var(--bg3);border-bottom:1px solid var(--brd2);padding:16px 20px;display:flex;align-items:center;gap:14px;}
+.step-num{font-family:'Bebas Neue',sans-serif;font-size:32px;line-height:1;color:var(--make-b);-webkit-text-stroke:1px var(--make-b);}
+.step-meta{}
+.step-eyebrow{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--make2);margin-bottom:4px;}
+.step-title{font-size:15px;font-weight:500;color:var(--white);}
+.step-status{margin-left:auto;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;border-radius:4px;padding:4px 10px;}
+.s-ok{background:var(--green-d);color:var(--green);border:1px solid var(--green-b);}
+.s-ko{background:var(--red-d);color:var(--red);border:1px solid var(--red-b);}
+.s-mid{background:var(--amber-d);color:var(--amber);border:1px solid var(--amber-b);}
+.step-body{padding:20px;}
+
+/* EXPLANATION BOX */
+.explain{background:var(--bg3);border:1px solid var(--brd2);border-radius:8px;padding:16px 18px;margin-bottom:14px;}
+.explain-title{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--make2);margin-bottom:10px;}
+.explain-txt{font-size:13px;color:var(--mid);line-height:1.8;}
+.explain-txt strong{color:var(--white);font-weight:500;}
+.explain-txt code{font-family:'DM Mono',monospace;font-size:11px;background:var(--bg4);border:1px solid var(--brd2);border-radius:3px;padding:2px 6px;color:var(--make3);}
+
+/* VISUAL SCHEMA */
+.schema{display:flex;align-items:center;gap:0;overflow-x:auto;padding:16px;background:var(--bg3);border:1px solid var(--brd2);border-radius:8px;margin-bottom:14px;}
+.schema-node{flex-shrink:0;text-align:center;min-width:110px;}
+.schema-icon{width:48px;height:48px;border-radius:10px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.schema-icon.trigger{background:var(--green-d);border:2px solid var(--green-b);}
+.schema-icon.action{background:var(--make-d);border:2px solid var(--make-b);}
+.schema-icon.output{background:var(--blue-d);border:2px solid var(--blue-b);}
+.schema-icon.blocked{background:var(--red-d);border:2px solid var(--red-b);}
+.schema-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--mid);}
+.schema-sublabel{font-size:11px;color:var(--dim);margin-top:3px;}
+.schema-arrow{font-size:18px;color:var(--brd2);padding:0 8px;flex-shrink:0;align-self:center;margin-bottom:16px;}
+
+/* STEPS LIST */
+.steps-list{display:flex;flex-direction:column;gap:10px;}
+.step-item{display:flex;gap:14px;align-items:flex-start;padding:12px 16px;background:var(--bg3);border:1px solid var(--brd2);border-radius:8px;}
+.step-item.active{border-color:var(--make-b);background:var(--make-d);}
+.step-item.problem{border-color:var(--red-b);background:var(--red-d);}
+.step-n{font-family:'DM Mono',monospace;font-size:11px;color:var(--make2);font-weight:500;min-width:22px;padding-top:1px;}
+.step-item.problem .step-n{color:var(--red);}
+.step-c{}
+.step-c-title{font-size:13px;font-weight:500;color:var(--white);margin-bottom:4px;}
+.step-c-desc{font-size:12px;color:var(--mid);line-height:1.7;}
+.step-c-desc strong{color:var(--white);font-weight:500;}
+
+/* SOLUTION BOX */
+.solution{background:var(--make-d);border:1px solid var(--make-b);border-radius:10px;padding:20px;margin-bottom:14px;}
+.solution-title{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--make2);margin-bottom:14px;}
+.sol-steps{display:flex;flex-direction:column;gap:10px;}
+.sol-step{display:flex;gap:14px;align-items:flex-start;}
+.sol-num{font-family:'Bebas Neue',sans-serif;font-size:24px;line-height:1;color:var(--make3);min-width:28px;}
+.sol-body{}
+.sol-title{font-size:13px;font-weight:500;color:var(--white);margin-bottom:3px;}
+.sol-desc{font-size:12px;color:var(--make3);line-height:1.7;}
+
+/* SCREEN MOCKUP */
+.mockup{background:var(--bg4);border:1px solid var(--brd2);border-radius:10px;overflow:hidden;margin-bottom:14px;}
+.mockup-bar{background:#111115;border-bottom:1px solid var(--brd2);padding:10px 16px;display:flex;align-items:center;gap:8px;}
+.mockup-dots{display:flex;gap:5px;}
+.mockup-dots span{width:8px;height:8px;border-radius:50%;}
+.mockup-dots span:nth-child(1){background:#ef4444;}
+.mockup-dots span:nth-child(2){background:#f59e0b;}
+.mockup-dots span:nth-child(3){background:#22c55e;}
+.mockup-url{font-family:'DM Mono',monospace;font-size:10px;color:var(--dim);margin-left:8px;}
+.mockup-body{padding:16px 20px;}
+.mockup-field{margin-bottom:12px;}
+.mf-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);margin-bottom:5px;}
+.mf-val{font-size:12px;color:var(--white);background:var(--bg3);border:1px solid var(--brd2);border-radius:6px;padding:8px 12px;}
+.mf-val.highlight{border-color:var(--make-b);color:var(--make3);}
+.mf-val.green{border-color:var(--green-b);color:var(--green);}
+.mf-val.red{border-color:var(--red-b);color:var(--red);}
+.mf-note{font-size:11px;color:var(--mid);margin-top:4px;font-style:italic;}
+
+/* WARN BOX */
+.warn{background:var(--amber-d);border:1px solid var(--amber-b);border-radius:8px;padding:14px 18px;margin-bottom:14px;font-size:12px;color:var(--amber);line-height:1.75;}
+.warn strong{color:var(--white);font-weight:500;}
+
+/* SUCCESS BOX */
+.success{background:var(--green-d);border:1px solid var(--green-b);border-radius:8px;padding:14px 18px;margin-bottom:14px;font-size:12px;color:var(--green);line-height:1.75;}
+.success strong{color:var(--white);font-weight:500;}
+
+/* DIVIDER */
+hr{border:none;border-top:1px solid var(--brd);margin:0;}
+
+/* FOOTER */
+footer{max-width:900px;margin:0 auto;padding:24px 44px;border-top:1px solid var(--brd);display:flex;align-items:center;justify-content:space-between;}
+.footer-txt{font-family:'DM Mono',monospace;font-size:10px;color:var(--dim);line-height:1.6;}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:4px;color:var(--dim);}
+.footer-logo em{color:var(--make2);font-style:normal;}
+
+@media(max-width:620px){
+  .hdr,.hero,.wrap,footer{padding-left:20px;padding-right:20px;}
+  .schema{gap:4px;}
+  .schema-node{min-width:80px;}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-inner">
+    <div class="logo">AGENT<em>IA</em></div>
+    <div class="hdr-pills">
+      <div class="pill lit">Guide Make</div>
+      <div class="pill">Session 05</div>
+      <div class="pill">Phase 1</div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Déblocage étape par étape</div>
+  <h1>MAKE —<br>PREMIER<br><em>SCÉNARIO</em></h1>
+  <p class="hero-sub">Google Form → Gmail. Les points qui bloquent expliqués clairement, avec la solution pour chacun.</p>
+  <div class="hero-tags">
+    <span class="htag ht-ok">✓ Compte créé</span>
+    <span class="htag ht-ok">✓ Module Form ajouté</span>
+    <span class="htag ht-ok">✓ Module Gmail ajouté</span>
+    <span class="htag ht-ko">✗ Watch Responses flou</span>
+    <span class="htag ht-ko">✗ Connexion Google</span>
+    <span class="htag ht-ko">✗ Scénario incomplet</span>
+    <span class="htag ht-m">Make.com</span>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <!-- ÉTAT DES LIEUX -->
+  <div class="section">
+    <div class="sec-label">Où tu en es — état des lieux</div>
+    <div class="tracker">
+      <div class="track-item done">
+        <div class="track-ico">✓</div>
+        <div class="track-body">
+          <div class="track-title">Compte Make créé</div>
+          <div class="track-desc">Tu as accès à l'interface. C'est la base — c'est bon.</div>
+        </div>
+        <div class="track-badge">Validé</div>
+      </div>
+      <div class="track-item done">
+        <div class="track-ico">✓</div>
+        <div class="track-body">
+          <div class="track-title">Module 1 — Google Forms ajouté</div>
+          <div class="track-desc">Tu as trouvé et ajouté le module Forms dans ton scénario.</div>
+        </div>
+        <div class="track-badge">Validé</div>
+      </div>
+      <div class="track-item partial">
+        <div class="track-ico">⚠</div>
+        <div class="track-body">
+          <div class="track-title">Watch Responses — pas compris</div>
+          <div class="track-desc">Tu as ajouté le module mais tu ne sais pas à quoi sert "Watch Responses".</div>
+        </div>
+        <div class="track-badge">À comprendre</div>
+      </div>
+      <div class="track-item done">
+        <div class="track-ico">✓</div>
+        <div class="track-body">
+          <div class="track-title">Module 2 — Gmail ajouté</div>
+          <div class="track-desc">Tu as trouvé et ajouté le module Gmail dans ton scénario.</div>
+        </div>
+        <div class="track-badge">Validé</div>
+      </div>
+      <div class="track-item blocked">
+        <div class="track-ico">✗</div>
+        <div class="track-body">
+          <div class="track-title">Action "Envoyer un email" — bloqué</div>
+          <div class="track-desc">Tu as ajouté le module mais tu ne sais pas le configurer. Le scénario dit qu'il est incomplet.</div>
+        </div>
+        <div class="track-badge">Bloqué</div>
+      </div>
+      <div class="track-item blocked">
+        <div class="track-ico">✗</div>
+        <div class="track-body">
+          <div class="track-title">Connexion compte Google — pas faite</div>
+          <div class="track-desc">Tu n'as pas encore autorisé Make à accéder à ton Google.</div>
+        </div>
+        <div class="track-badge">Bloqué</div>
+      </div>
+    </div>
+  </div>
+
+  <hr style="margin:8px 0;">
+
+  <!-- SCHÉMA GLOBAL -->
+  <div class="section">
+    <div class="sec-label">Ce que tu es en train de construire</div>
+    <div class="schema">
+      <div class="schema-node">
+        <div class="schema-icon trigger">📋</div>
+        <div class="schema-label">Trigger</div>
+        <div class="schema-sublabel">Google Form</div>
+      </div>
+      <div class="schema-arrow">→</div>
+      <div class="schema-node">
+        <div class="schema-icon action">⚙️</div>
+        <div class="schema-label">Make</div>
+        <div class="schema-sublabel">Scénario</div>
+      </div>
+      <div class="schema-arrow">→</div>
+      <div class="schema-node">
+        <div class="schema-icon action">📧</div>
+        <div class="schema-label">Action</div>
+        <div class="schema-sublabel">Gmail — envoi</div>
+      </div>
+      <div class="schema-arrow">→</div>
+      <div class="schema-node">
+        <div class="schema-icon output">✅</div>
+        <div class="schema-label">Output</div>
+        <div class="schema-sublabel">Email reçu</div>
+      </div>
+    </div>
+    <div class="explain">
+      <div class="explain-title">Logique du scénario</div>
+      <div class="explain-txt">
+        Quelqu'un remplit ton Google Form → Make le détecte automatiquement → Make déclenche l'envoi d'un email via Gmail.<br><br>
+        <strong>Tu n'as rien à faire manuellement.</strong> Une fois le scénario activé, il tourne seul.
+      </div>
+    </div>
+  </div>
+
+  <hr style="margin:8px 0;">
+
+  <!-- POINT 1 — WATCH RESPONSES -->
+  <div class="section">
+    <div class="step-card">
+      <div class="step-head">
+        <div class="step-num">01</div>
+        <div class="step-meta">
+          <div class="step-eyebrow">Module Google Forms</div>
+          <div class="step-title">Qu'est-ce que "Watch Responses" ?</div>
+        </div>
+        <div class="step-status s-mid">À comprendre</div>
+      </div>
+      <div class="step-body">
+        <div class="explain">
+          <div class="explain-title">Définition simple</div>
+          <div class="explain-txt">
+            <strong>"Watch Responses"</strong> = <strong>"Surveille les nouvelles réponses"</strong>.<br><br>
+            Make va surveiller ton Google Form en permanence. Dès que quelqu'un soumet une réponse, Make le détecte et lance la suite du scénario automatiquement.<br><br>
+            C'est le <strong>Trigger</strong> — le point de départ. Sans lui, Make ne sait pas <em>quand</em> démarrer.
+          </div>
+        </div>
+
+        <div class="solution">
+          <div class="solution-title">Comment configurer Watch Responses</div>
+          <div class="sol-steps">
+            <div class="sol-step">
+              <div class="sol-num">1</div>
+              <div class="sol-body">
+                <div class="sol-title">Clique sur le module Google Forms dans ton scénario</div>
+                <div class="sol-desc">Un panneau de configuration s'ouvre sur la droite.</div>
+              </div>
+            </div>
+            <div class="sol-step">
+              <div class="sol-num">2</div>
+              <div class="sol-body">
+                <div class="sol-title">Sélectionne "Watch Responses" dans la liste des actions</div>
+                <div class="sol-desc">C'est la seule option utile pour ton scénario — elle surveille les nouvelles soumissions.</div>
+              </div>
+            </div>
+            <div class="sol-step">
+              <div class="sol-num">3</div>
+              <div class="sol-body">
+                <div class="sol-title">Connecte ton compte Google (voir Étape 4 plus bas)</div>
+                <div class="sol-desc">Make a besoin d'accéder à ton Google Drive pour lire les réponses du formulaire.</div>
+              </div>
+            </div>
+            <div class="sol-step">
+              <div class="sol-num">4</div>
+              <div class="sol-body">
+                <div class="sol-title">Sélectionne ton formulaire dans la liste déroulante</div>
+                <div class="sol-desc">Make liste tous tes Google Forms. Choisis celui que tu veux utiliser comme trigger.</div>
+              </div>
+            </div>
+            <div class="sol-step">
+              <div class="sol-num">5</div>
+              <div class="sol-body">
+                <div class="sol-title">Clique sur "OK" pour valider</div>
+                <div class="sol-desc">Le module passe en vert. Il est configuré et prêt.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mockup">
+          <div class="mockup-bar">
+            <div class="mockup-dots"><span></span><span></span><span></span></div>
+            <div class="mockup-url">make.com — Configuration Google Forms</div>
+          </div>
+          <div class="mockup-body">
+            <div class="mockup-field">
+              <div class="mf-label">Action</div>
+              <div class="mf-val highlight">Watch Responses ← sélectionne ça</div>
+            </div>
+            <div class="mockup-field">
+              <div class="mf-label">Connection</div>
+              <div class="mf-val red">Non connecté ← à faire (voir Étape 4)</div>
+              <div class="mf-note">Clique sur "Add" pour ajouter ton compte Google</div>
+            </div>
+            <div class="mockup-field">
+              <div class="mf-label">Spreadsheet ID (ton formulaire)</div>
+              <div class="mf-val">Sélectionne ton formulaire dans la liste</div>
+              <div class="mf-note">Apparaît seulement après avoir connecté ton Google</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- POINT 2 — GMAIL ENVOYER EMAIL -->
+  <div class="section">
+    <div class="step-card">
+      <div class="step-head">
+        <div class="step-num">02</div>
+        <div class="step-meta">
+          <div class="step-eyebrow">Module Gmail</div>
+          <div class="step-title">Configurer "Envoyer un email"</div>
+        </div>
+        <div class="step-status s-ko">Bloqué</div>
+      </div>
+      <div class="step-body">
+
+        <div class="explain">
+          <div class="explain-title">Pourquoi le scénario dit "incomplet"</div>
+          <div class="explain-txt">
+            Make dit que ton scénario est incomplet parce que le module Gmail est là mais <strong>aucun champ n'est rempli</strong>. Make ne sait pas :<br><br>
+            · À qui envoyer l'email (<code>À :</code>)<br>
+            · L'objet de l'email (<code>Objet :</code>)<br>
+            · Le contenu (<code>Corps :</code>)<br><br>
+            <strong>Tu dois remplir ces champs pour que le module soit "complet".</strong>
+          </div>
+        </div>
+
+        <div class="solution">
+          <div class="solution-title">Étapes pour configurer "Envoyer un email"</div>
+          <div class="sol-steps">
+            <div class="sol-step">
+              <div class="sol-num">1</div>
+              <div class="sol-body">
+                <div class="sol-title">Clique sur le module Gmail dans ton scénario</div>
+                <div class="sol-desc">Le panneau de configuration s'ouvre à droite.</div>
+              </div>
+            </div>
+            <div class="sol-step">
+              <div class="sol-num">2</div>
+              <div class="sol-body">
+                <div class="sol-title">Sélectionne l'action "Send an Email"</div>
+                <div class="sol-desc">C'est l'action qui envoie un email depuis ton Gmail.</div>
+              </div>
+            </div>
+            <div class="sol-step">
+              <div class="sol-num">3</div>
+              <div class="sol-body">
+                <div class="sol-title">Connecte ton compte Gmail (voir Étape 4)</div>
+                <div class="sol-desc">Même procédure que pour Google Forms — tu autorises Make à envoyer des emails en ton nom.</div>
+              </div>
+            </div>
+            <div class="sol-step">
+              <div class="sol-num">4</div>
+              <div class="sol-body">
+                <div class="sol-title">Remplis le champ "To" (Destinataire)</div>
+                <div class="sol-desc">Mets ton propre email pour tester. Tu peux aussi utiliser une variable du formulaire — ex: l'email saisi par l'utilisateur dans le form.</div>
+              </div>
+            </div>
+            <div class="sol-step">
+              <div class="sol-num">5</div>
+              <div class="sol-body">
+                <div class="sol-title">Remplis le champ "Subject" (Objet)</div>
+                <div class="sol-desc">Ex : <em>"Confirmation de ta réponse"</em> ou utilise une variable du formulaire.</div>
+              </div>
+            </div>
+            <div class="sol-step">
+              <div class="sol-num">6</div>
+              <div class="sol-body">
+                <div class="sol-title">Remplis le champ "Content" (Corps de l'email)</div>
+                <div class="sol-desc">Écris ton message. Tu peux y insérer les données du formulaire avec les variables Make (les petites pastilles colorées).</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mockup">
+          <div class="mockup-bar">
+            <div class="mockup-dots"><span></span><span></span><span></span></div>
+            <div class="mockup-url">make.com — Configuration Gmail Send Email</div>
+          </div>
+          <div class="mockup-body">
+            <div class="mockup-field">
+              <div class="mf-label">Action</div>
+              <div class="mf-val highlight">Send an Email ← sélectionne ça</div>
+            </div>
+            <div class="mockup-field">
+              <div class="mf-label">Connection</div>
+              <div class="mf-val red">Non connecté ← obligatoire avant tout</div>
+            </div>
+            <div class="mockup-field">
+              <div class="mf-label">To (Destinataire) — OBLIGATOIRE</div>
+              <div class="mf-val green">tonemail@gmail.com ← mets ton email pour le test</div>
+              <div class="mf-note">Ou utilise la variable email du formulaire si tu en as un</div>
+            </div>
+            <div class="mockup-field">
+              <div class="mf-label">Subject (Objet) — OBLIGATOIRE</div>
+              <div class="mf-val green">Confirmation de ta réponse</div>
+            </div>
+            <div class="mockup-field">
+              <div class="mf-label">Content (Corps) — OBLIGATOIRE</div>
+              <div class="mf-val green">Bonjour, nous avons bien reçu ta réponse. Merci !</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="warn">
+          <strong>Pourquoi "scénario incomplet" ?</strong><br>
+          Make exige que les champs obligatoires soient remplis avant de sauvegarder. Si "To", "Subject" ou "Content" sont vides → le module reste rouge → le scénario est marqué incomplet.
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- POINT 3 — CONNEXION GOOGLE -->
+  <div class="section">
+    <div class="step-card">
+      <div class="step-head">
+        <div class="step-num">03</div>
+        <div class="step-meta">
+          <div class="step-eyebrow">Étape bloquante principale</div>
+          <div class="step-title">Connecter ton compte Google à Make</div>
+        </div>
+        <div class="step-status s-ko">Bloqué</div>
+      </div>
+      <div class="step-body">
+
+        <div class="explain">
+          <div class="explain-title">Pourquoi c'est nécessaire</div>
+          <div class="explain-txt">
+            Make doit avoir la <strong>permission d'accéder à ton Google</strong> pour lire les réponses du formulaire ET envoyer des emails.<br><br>
+            C'est une autorisation OAuth — tu donnes à Make l'accès à ton Google une seule fois, et ça fonctionne pour tous tes scénarios ensuite.<br><br>
+            <strong>Important :</strong> tu as besoin de faire ça <em>deux fois</em> — une fois pour Google Forms, une fois pour Gmail. Mais c'est le même compte Google.
+          </div>
+        </div>
+
+        <div class="solution">
+          <div class="solution-title">Procédure de connexion Google (à faire 2 fois)</div>
+          <div class="sol-steps">
+            <div class="sol-step">
+              <div class="sol-num">1</div>
+              <div class="sol-body">
+                <div class="sol-title">Dans le module (Forms ou Gmail), cherche le champ "Connection"</div>
+                <div class="sol-desc">Il est tout en haut du panneau de configuration.</div>
+              </div>
+            </div>
+            <div class="sol-step">
+              <div class="sol-num">2</div>
+              <div class="sol-body">
+                <div class="sol-title">Clique sur le bouton "Add" à côté de Connection</div>
+                <div class="sol-desc">Une fenêtre popup va s'ouvrir.</div>
+              </div>
+            </div>
+            <div class="sol-step">
+              <div class="sol-num">3</div>
+              <div class="sol-body">
+                <div class="sol-title">Donne un nom à la connexion (ex: "Mon Google")</div>
+                <div class="sol-desc">Juste pour t'y retrouver plus tard si tu as plusieurs comptes.</div>
+              </div>
+            </div>
+            <div class="sol-step">
+              <div class="sol-num">4</div>
+              <div class="sol-body">
+                <div class="sol-title">Clique sur "Sign in with Google"</div>
+                <div class="sol-desc">Une page Google s'ouvre. Choisis ton compte Gmail.</div>
+              </div>
+            </div>
+            <div class="sol-step">
+              <div class="sol-num">5</div>
+              <div class="sol-body">
+                <div class="sol-title">Accepte les autorisations demandées par Make</div>
+                <div class="sol-desc">Make va demander l'accès à Google Drive et Gmail. Clique sur "Autoriser". C'est obligatoire.</div>
+              </div>
+            </div>
+            <div class="sol-step">
+              <div class="sol-num">6</div>
+              <div class="sol-body">
+                <div class="sol-title">La connexion apparaît en vert dans le champ Connection</div>
+                <div class="sol-desc">C'est bon. Répète la même procédure pour le module Gmail si ce n'est pas déjà fait.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="warn">
+          <strong>Attention :</strong> si Google te dit "This app isn't verified" — c'est normal. Clique sur "Advanced" puis "Go to Make (unsafe)". Make est un outil professionnel reconnu, c'est juste un avertissement standard de Google pour les apps tierces.
+        </div>
+
+        <div class="success">
+          <strong>Signe que ça a fonctionné :</strong> Dans le champ "Connection" du module, tu vois le nom de ton compte Google affiché (ex: "ton.email@gmail.com"). Le module change de couleur et devient configurable.
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- POINT 4 — ORDRE FINAL -->
+  <div class="section">
+    <div class="step-card">
+      <div class="step-head">
+        <div class="step-num">04</div>
+        <div class="step-meta">
+          <div class="step-eyebrow">Récap — ordre des actions</div>
+          <div class="step-title">La séquence complète pour valider la session</div>
+        </div>
+        <div class="step-status s-ok">Objectif final</div>
+      </div>
+      <div class="step-body">
+
+        <div class="steps-list">
+          <div class="step-item">
+            <div class="step-n">01</div>
+            <div class="step-c">
+              <div class="step-c-title">Ouvre ton scénario Make</div>
+              <div class="step-c-desc">Celui où tu as déjà les deux modules (Forms + Gmail).</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-n">02</div>
+            <div class="step-c">
+              <div class="step-c-title">Clique sur le module Google Forms → configure Watch Responses</div>
+              <div class="step-c-desc">Connecte ton Google (bouton "Add" dans Connection) → sélectionne ton formulaire.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-n">03</div>
+            <div class="step-c">
+              <div class="step-c-title">Clique sur le module Gmail → configure Send an Email</div>
+              <div class="step-c-desc">Connecte ton Google (même procédure) → remplis To, Subject, Content.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-n">04</div>
+            <div class="step-c">
+              <div class="step-c-title">Sauvegarde le scénario</div>
+              <div class="step-c-desc">Bouton "Save" en haut à droite. Le message "Incomplet" doit avoir disparu.</div>
+            </div>
+          </div>
+          <div class="step-item">
+            <div class="step-n">05</div>
+            <div class="step-c">
+              <div class="step-c-title">Execute manuellement — bouton "Run once"</div>
+              <div class="step-c-desc">Clique sur "Run once" en bas à gauche → va remplir ton Google Form → reviens voir les logs dans Make.</div>
+            </div>
+          </div>
+          <div class="step-item active">
+            <div class="step-n">06</div>
+            <div class="step-c">
+              <div class="step-c-title">Vérifie que l'email est arrivé dans ta boîte</div>
+              <div class="step-c-desc"><strong>Si l'email est là → scénario validé. Session 05 terminée.</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="success" style="margin-top:14px;">
+          <strong>Résultat attendu :</strong> Tu remplis le formulaire → 30 secondes plus tard → tu reçois un email automatiquement dans ta boîte Gmail. C'est ton premier workflow Make qui fonctionne. C'est la base de tout ce qui vient ensuite.
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-txt">Guide Make · Session 05 / 120 · Phase 1 — Fondamentaux<br>AGENTIA Bootcamp Consultant IA</div>
+  <div class="footer-logo">AGENT<em>IA</em></div>
+</footer>
+
+</body>
+</html>
