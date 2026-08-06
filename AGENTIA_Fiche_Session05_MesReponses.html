@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGENTIA — Mes Réponses Session 05</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070a;--bg2:#0e0e12;--bg3:#15151a;--bg4:#1c1c23;
+  --brd:#1f1f28;--brd2:#2b2b38;
+  --white:#ede9e0;--mid:#7f7c78;--dim:#4a4745;
+  --make:#6f4aff;--make2:#9b7fff;--make3:#c4b0ff;
+  --make-d:rgba(111,74,255,.1);--make-b:rgba(111,74,255,.25);
+  --green:#3ecf8e;--green-d:rgba(62,207,142,.08);--green-b:rgba(62,207,142,.18);
+  --amber:#f5a623;--amber-d:rgba(245,166,35,.08);--amber-b:rgba(245,166,35,.2);
+  --red:#ef4444;--red-d:rgba(239,68,68,.08);--red-b:rgba(239,68,68,.2);
+  --orange:#ff6b1a;--orange-d:rgba(255,107,26,.08);--orange-b:rgba(255,107,26,.2);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.65;min-height:100vh;}
+
+.hdr{position:sticky;top:0;z-index:100;background:rgba(7,7,10,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--brd);padding:0 44px;}
+.hdr-inner{max-width:900px;margin:0 auto;height:54px;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:4px;}
+.logo em{color:var(--make2);font-style:normal;}
+.pills{display:flex;gap:8px;}
+.pill{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--brd2);border-radius:4px;padding:3px 10px;color:var(--dim);}
+.pill.lit{border-color:var(--make-b);color:var(--make2);}
+.pill.ok{border-color:var(--green-b);color:var(--green);}
+
+.hero{max-width:900px;margin:0 auto;padding:52px 44px 40px;border-bottom:1px solid var(--brd);}
+.eyebrow{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--make2);display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+.eyebrow::before{content:'';width:20px;height:1px;background:var(--make2);}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,5vw,60px);line-height:.92;margin-bottom:14px;}
+.hero h1 em{color:var(--make2);font-style:normal;}
+.hero-sub{font-size:13px;color:var(--mid);max-width:520px;line-height:1.75;}
+
+.wrap{max-width:900px;margin:0 auto;padding:0 44px 80px;}
+.section{padding:44px 0 0;}
+.sec-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--dim);margin-bottom:20px;display:flex;align-items:center;gap:12px;}
+.sec-lbl::after{content:'';flex:1;height:1px;background:var(--brd);}
+
+/* QUESTION BLOCK */
+.q-block{margin-bottom:20px;}
+.q-num{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--make2);margin-bottom:8px;}
+.q-title{font-size:15px;font-weight:500;color:var(--white);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--brd);}
+
+/* RÉPONSE ATTENDUE */
+.r-attendue{background:var(--bg2);border:1px solid var(--brd2);border-radius:10px;overflow:hidden;margin-bottom:10px;}
+.r-header{background:var(--bg3);border-bottom:1px solid var(--brd2);padding:10px 16px;}
+.r-header-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--make2);}
+.r-body{padding:16px 18px;font-size:12px;color:var(--mid);line-height:1.85;}
+.r-body strong{color:var(--white);font-weight:500;}
+.r-body code{font-family:'DM Mono',monospace;font-size:11px;background:var(--bg4);border:1px solid var(--brd2);border-radius:3px;padding:2px 6px;color:var(--make3);}
+
+/* RÉPONSE PERSO */
+.r-perso{background:var(--bg2);border:1px solid var(--amber-b);border-radius:10px;overflow:hidden;margin-bottom:10px;}
+.r-perso .r-header{background:var(--amber-d);border-bottom:1px solid var(--amber-b);}
+.r-perso .r-header-lbl{color:var(--amber);}
+.r-perso .r-body{font-size:12px;color:var(--mid);line-height:1.85;}
+
+/* CHEMIN */
+.chemin{background:var(--bg3);border:1px solid var(--brd2);border-radius:8px;padding:14px 16px;margin-bottom:10px;}
+.chemin-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:10px;}
+.chemin-steps{display:flex;flex-direction:column;gap:6px;}
+.chemin-step{display:flex;gap:10px;font-size:12px;color:var(--mid);align-items:flex-start;}
+.chemin-arrow{color:var(--make2);font-family:'DM Mono',monospace;font-size:10px;flex-shrink:0;padding-top:1px;}
+
+/* LEÇON */
+.lecon{background:var(--green-d);border:1px solid var(--green-b);border-radius:8px;padding:14px 16px;margin-bottom:10px;}
+.lecon-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:8px;}
+.lecon-txt{font-size:12px;color:var(--green);opacity:.9;line-height:1.75;}
+.lecon-txt strong{color:var(--white);font-weight:500;opacity:1;}
+
+/* BLOCAGE */
+.blocage{background:var(--red-d);border:1px solid var(--red-b);border-radius:8px;padding:14px 16px;margin-bottom:10px;}
+.blocage-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:8px;}
+.blocage-txt{font-size:12px;color:var(--mid);line-height:1.75;}
+.blocage-txt strong{color:var(--white);font-weight:500;}
+
+hr{border:none;border-top:1px solid var(--brd);}
+footer{max-width:900px;margin:0 auto;padding:24px 44px;border-top:1px solid var(--brd);display:flex;align-items:center;justify-content:space-between;}
+.footer-txt{font-family:'DM Mono',monospace;font-size:10px;color:var(--dim);line-height:1.6;}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:4px;color:var(--dim);}
+.footer-logo em{color:var(--make2);font-style:normal;}
+
+@media(max-width:620px){
+  .hdr,.hero,.wrap,footer{padding-left:20px;padding-right:20px;}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-inner">
+    <div class="logo">AGENT<em>IA</em></div>
+    <div class="pills">
+      <div class="pill lit">Mes Réponses</div>
+      <div class="pill">Session 05</div>
+      <div class="pill ok">✓ Validée</div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Fiche détaillée — Réponses personnelles · Session 05</div>
+  <h1>MES RÉPONSES<br><em>SESSION 05</em></h1>
+  <p class="hero-sub">Ce que j'ai répondu, ce qui était attendu, et le chemin que j'ai emprunté pour débloquer chaque étape. Comparaison honnête pour progresser.</p>
+</section>
+
+<div class="wrap">
+
+  <!-- Q1 -->
+  <div class="section">
+    <div class="sec-lbl">Exercice pratique — 5 tâches</div>
+
+    <div class="q-block">
+      <div class="q-num">Tâche 01</div>
+      <div class="q-title">Créer un compte Make et explorer l'interface</div>
+
+      <div class="r-attendue">
+        <div class="r-header"><div class="r-header-lbl">Réponse attendue</div></div>
+        <div class="r-body">
+          Créer un compte gratuit sur <strong>make.com</strong> → explorer l'interface 5 minutes → identifier les éléments clés : panneau gauche (scénarios, templates, connexions), zone centrale (canvas de construction), boutons Run once et Save en bas.
+        </div>
+      </div>
+
+      <div class="r-perso">
+        <div class="r-header"><div class="r-header-lbl">Ma réponse / Mon vécu</div></div>
+        <div class="r-body">
+          J'ai réussi à créer mon compte Make sans problème. J'ai exploré l'interface et j'ai trouvé comment ajouter des modules. La création du compte était la partie la plus facile de la session.
+        </div>
+      </div>
+
+      <div class="lecon">
+        <div class="lecon-lbl">Ce que j'ai retenu</div>
+        <div class="lecon-txt">Make se construit visuellement — chaque module est une boîte qu'on connecte à la suivante. <strong>Pas de code.</strong> Le canvas est le terrain de jeu.</div>
+      </div>
+    </div>
+
+    <hr style="margin:24px 0;">
+
+    <div class="q-block">
+      <div class="q-num">Tâche 02</div>
+      <div class="q-title">Créer le scénario Google Forms → Gmail et configurer le module Forms</div>
+
+      <div class="r-attendue">
+        <div class="r-header"><div class="r-header-lbl">Réponse attendue</div></div>
+        <div class="r-body">
+          Ajouter le module Google Forms → sélectionner <strong>Watch Responses</strong> → connecter son compte Google via OAuth → trouver l'ID du formulaire dans l'URL (entre <code>/d/</code> et <code>/edit</code>) → coller l'ID dans Make → sélectionner <strong>From now on</strong> comme point de départ → sauvegarder.
+        </div>
+      </div>
+
+      <div class="r-perso">
+        <div class="r-header"><div class="r-header-lbl">Ma réponse / Mon vécu</div></div>
+        <div class="r-body">
+          J'ai ajouté le module Forms sans problème et j'ai réussi à le mettre en favori. Par contre "Watch Responses" je ne comprenais pas ce que ça voulait dire. Pour l'ID du formulaire, au début j'avais mis "23" qui était faux. J'ai ensuite trouvé le bon ID dans l'URL de mon formulaire : <strong>1w0KcBO0__t9ufZQe4umzqkDK8LY0vbruWTEikH6H4qs</strong>. Pour le point de départ j'ai sélectionné "From now on".
+        </div>
+      </div>
+
+      <div class="chemin">
+        <div class="chemin-lbl">Le chemin parcouru</div>
+        <div class="chemin-steps">
+          <div class="chemin-step"><div class="chemin-arrow">→</div>J'avais mis "23" dans Form ID → erreur</div>
+          <div class="chemin-step"><div class="chemin-arrow">→</div>Ouverture du formulaire dans Google Forms → lecture de l'URL</div>
+          <div class="chemin-step"><div class="chemin-arrow">→</div>Copie de la partie entre /d/ et /edit → collée dans Make</div>
+          <div class="chemin-step"><div class="chemin-arrow">→</div>Connexion Google déjà faite → sélection du formulaire</div>
+          <div class="chemin-step"><div class="chemin-arrow">→</div>Choix "From now on" → sauvegardé</div>
+        </div>
+      </div>
+
+      <div class="lecon">
+        <div class="lecon-lbl">Ce que j'ai retenu</div>
+        <div class="lecon-txt"><strong>Watch Responses = "Surveille les nouvelles réponses".</strong> C'est le trigger — Make détecte chaque nouvelle soumission du formulaire et lance la suite automatiquement. L'ID du formulaire se trouve toujours dans l'URL entre /d/ et /edit.</div>
+      </div>
+    </div>
+
+    <hr style="margin:24px 0;">
+
+    <div class="q-block">
+      <div class="q-num">Tâche 03</div>
+      <div class="q-title">Configurer le module Gmail — Send an Email</div>
+
+      <div class="r-attendue">
+        <div class="r-header"><div class="r-header-lbl">Réponse attendue</div></div>
+        <div class="r-body">
+          Ajouter le module Gmail → sélectionner <strong>Send an Email</strong> → connecter le compte Gmail → remplir les 3 champs obligatoires : <strong>To</strong> (email destinataire en dur pour le test), <strong>Subject</strong> (objet de l'email), <strong>Content</strong> (corps du message) → sauvegarder. Le scénario ne peut pas être sauvegardé si ces champs sont vides.
+        </div>
+      </div>
+
+      <div class="r-perso">
+        <div class="r-header"><div class="r-header-lbl">Ma réponse / Mon vécu</div></div>
+        <div class="r-body">
+          J'avais ajouté le module Gmail mais je n'avais pas rempli les champs. Make me disait "scénario incomplet" sans que je comprenne pourquoi. J'avais aussi mis des variables Make (pastilles violettes) dans le champ "À" au lieu de mon email — c'est ce qui causait l'erreur "Invalid email address in parameter to".
+          <br><br>
+          Après correction : j'ai mis <strong>pauledwintignyemb1998@gmail.com</strong> dans "À", <strong>"Test Make — formulaire reçu"</strong> dans Sujet, et <strong>"Bonjour, une nouvelle réponse a été soumise sur ton formulaire."</strong> dans Contenu.
+        </div>
+      </div>
+
+      <div class="blocage">
+        <div class="blocage-lbl">Blocage rencontré</div>
+        <div class="blocage-txt">Le menu violet de variables Make s'ouvrait à chaque fois que je cliquais dans le champ "À". Même en appuyant sur Échap ça ne fermait pas. <strong>La solution : cliquer ailleurs sur la page pour le fermer, puis sauvegarder immédiatement.</strong></div>
+      </div>
+
+      <div class="chemin">
+        <div class="chemin-lbl">Le chemin parcouru</div>
+        <div class="chemin-steps">
+          <div class="chemin-step"><div class="chemin-arrow">→</div>Scénario marqué "incomplet" → je ne comprenais pas pourquoi</div>
+          <div class="chemin-step"><div class="chemin-arrow">→</div>Compris : les 3 champs obligatoires (To, Subject, Content) étaient vides</div>
+          <div class="chemin-step"><div class="chemin-arrow">→</div>Mis des variables violettes dans "To" → erreur "Invalid email address"</div>
+          <div class="chemin-step"><div class="chemin-arrow">→</div>Supprimé les variables → tapé mon email en dur → menu violet bloquait la sauvegarde</div>
+          <div class="chemin-step"><div class="chemin-arrow">→</div>Clic ailleurs pour fermer le menu → sauvegarde réussie</div>
+        </div>
+      </div>
+
+      <div class="lecon">
+        <div class="lecon-lbl">Ce que j'ai retenu</div>
+        <div class="lecon-txt">Pour un test : <strong>toujours mettre son propre email en dur dans le champ "To".</strong> Les variables dynamiques c'est pour la version finale. Si le menu violet bloque → clic ailleurs sur la page pour le fermer.</div>
+      </div>
+    </div>
+
+    <hr style="margin:24px 0;">
+
+    <div class="q-block">
+      <div class="q-num">Tâche 04</div>
+      <div class="q-title">Exécuter le scénario avec Run once et lire les logs</div>
+
+      <div class="r-attendue">
+        <div class="r-header"><div class="r-header-lbl">Réponse attendue</div></div>
+        <div class="r-body">
+          Cliquer sur <strong>Run once</strong> en bas à gauche → soumettre une réponse sur le Google Form pendant que Make tourne → observer les bulles sur les modules (vert = OK, rouge = erreur) → si erreur : cliquer sur Open log → lire le message exact → corriger le champ concerné.
+        </div>
+      </div>
+
+      <div class="r-perso">
+        <div class="r-header"><div class="r-header-lbl">Ma réponse / Mon vécu</div></div>
+        <div class="r-body">
+          Lors du premier Run once, le module Forms avait une bulle verte (✓1 = il a détecté ma réponse) mais le module Gmail avait une bulle rouge "Error". J'ai cliqué sur Open log → j'ai vu "Invalid email address in parameter to" → j'ai corrigé le champ "À" → nouveau Run once → cette fois les deux modules étaient verts.
+          <br><br>
+          J'ai aussi compris que le formulaire devait être <strong>publié</strong> pour accepter des réponses, et que je devais l'ouvrir via le lien répondant (pas en mode aperçu ou édition).
+        </div>
+      </div>
+
+      <div class="chemin">
+        <div class="chemin-lbl">Le chemin parcouru</div>
+        <div class="chemin-steps">
+          <div class="chemin-step"><div class="chemin-arrow">→</div>Run once → Forms vert ✓ · Gmail rouge ✗</div>
+          <div class="chemin-step"><div class="chemin-arrow">→</div>Open log → "Invalid email address in parameter to"</div>
+          <div class="chemin-step"><div class="chemin-arrow">→</div>Correction du champ To → sauvegarde</div>
+          <div class="chemin-step"><div class="chemin-arrow">→</div>Formulaire en mode aperçu → ne pouvait pas soumettre</div>
+          <div class="chemin-step"><div class="chemin-arrow">→</div>Formulaire non publié → publié via "Gérer les paramètres"</div>
+          <div class="chemin-step"><div class="chemin-arrow">→</div>Lien répondant ouvert → réponse soumise → email reçu ✓</div>
+        </div>
+      </div>
+
+      <div class="lecon">
+        <div class="lecon-lbl">Ce que j'ai retenu</div>
+        <div class="lecon-txt"><strong>La réponse est toujours dans les logs.</strong> Jamais chercher à l'aveugle. Un module vert avec "✓1" = il a traité 1 réponse. Un module rouge = erreur précise à lire dans Open log. Et un Google Form doit être publié pour accepter des vraies réponses.</div>
+      </div>
+    </div>
+
+    <hr style="margin:24px 0;">
+
+    <div class="q-block">
+      <div class="q-num">Tâche 05 — Prompt Make</div>
+      <div class="q-title">Make vs Zapier vs n8n · 5 modules · Pratiques · Erreurs · Debug</div>
+
+      <div class="r-attendue">
+        <div class="r-header"><div class="r-header-lbl">Réponse attendue</div></div>
+        <div class="r-body">
+          <strong>Make vs Zapier vs n8n :</strong><br>
+          Make = puissant, visuel, logiques complexes — ton outil principal.<br>
+          Zapier = simple, plus cher, pour clients non-techniciens.<br>
+          n8n = open source, gratuit, technique, pour clients RGPD.<br><br>
+          <strong>5 modules les plus utilisés :</strong> Google Sheets, Gmail, HTTP, Webhooks, OpenAI/Claude.<br><br>
+          <strong>3 erreurs classiques :</strong> activer sans tester, variables au lieu d'email fixe, ne pas lire les logs.<br><br>
+          <strong>Debug :</strong> Run once → observer les bulles → Open log si rouge → corriger → re-tester.
+        </div>
+      </div>
+
+      <div class="r-perso">
+        <div class="r-header"><div class="r-header-lbl">Ma réponse / Mon vécu</div></div>
+        <div class="r-body">
+          <strong>Make vs Zapier vs n8n :</strong><br>
+          Make est le plus puissant visuellement avec des logiques complexes. C'est mon outil principal. Zapier est plus simple, pour les non-techniciens, mais plus cher et moins flexible. n8n est open source et gratuit mais plus technique, pour les clients avec des contraintes RGPD.
+          <br><br>
+          <strong>5 modules les plus utilisés :</strong> Google Sheets, Gmail, HTTP, Webhooks, OpenAI/Claude.
+          <br><br>
+          <strong>3 erreurs classiques :</strong> activer sans tester (Run once d'abord), variables au lieu d'email fixe dans "À" (je l'ai vécu ce soir), ne pas lire les logs quand ça plante.
+          <br><br>
+          <strong>Debug :</strong> Run once → bulle verte OK / rouge erreur → Open log → lire l'erreur exacte → corriger → re-tester.
+        </div>
+      </div>
+
+      <div class="lecon">
+        <div class="lecon-lbl">Ce que j'ai retenu</div>
+        <div class="lecon-txt">J'ai vécu les erreurs classiques en direct ce soir. <strong>La meilleure façon d'apprendre c'est de débloquer soi-même.</strong> Le module Gmail rouge avec "Invalid email address" → j'ai lu le log → j'ai corrigé → ça a marché. C'est exactement le process de debug à appliquer avec mes futurs clients.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- BILAN GLOBAL -->
+  <div class="section">
+    <div class="sec-lbl">Bilan global — Session 05</div>
+    <div style="background:var(--bg2);border:1px solid var(--brd2);border-radius:10px;padding:20px 22px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div style="background:var(--green-d);border:1px solid var(--green-b);border-radius:8px;padding:14px 16px;">
+          <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:10px;">Points forts</div>
+          <div style="font-size:12px;color:var(--mid);line-height:1.85;">
+            · Compte Make créé sans problème<br>
+            · Modules ajoutés rapidement<br>
+            · Connexion Google réussie<br>
+            · Lecture des logs comprise<br>
+            · Scénario validé et email reçu<br>
+            · Formulaire publié et soumis
+          </div>
+        </div>
+        <div style="background:var(--amber-d);border:1px solid var(--amber-b);border-radius:8px;padding:14px 16px;">
+          <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:10px;">Points à renforcer</div>
+          <div style="font-size:12px;color:var(--mid);line-height:1.85;">
+            · Comprendre "Watch Responses" immédiatement<br>
+            · Ne jamais mettre de variables dans "To" pour un test<br>
+            · Toujours chercher l'ID dans l'URL directement<br>
+            · Fermer le menu violet avant de sauvegarder<br>
+            · Vérifier que le formulaire est publié avant de tester
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-txt">Mes Réponses · Session 05 / 120 · Phase 1 — Fondamentaux IA<br>AGENTIA Bootcamp Consultant IA</div>
+  <div class="footer-logo">AGENT<em>IA</em></div>
+</footer>
+
+</body>
+</html>
