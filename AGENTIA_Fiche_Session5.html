@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGENTIA — Fiche Session 05</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070a;--bg2:#0e0e12;--bg3:#15151a;--bg4:#1c1c23;
+  --brd:#1f1f28;--brd2:#2b2b38;
+  --white:#ede9e0;--mid:#7f7c78;--dim:#4a4745;
+  --make:#6f4aff;--make2:#9b7fff;--make3:#c4b0ff;
+  --make-d:rgba(111,74,255,.1);--make-b:rgba(111,74,255,.25);
+  --green:#3ecf8e;--green-d:rgba(62,207,142,.08);--green-b:rgba(62,207,142,.18);
+  --amber:#f5a623;--amber-d:rgba(245,166,35,.08);--amber-b:rgba(245,166,35,.2);
+  --red:#ef4444;--red-d:rgba(239,68,68,.08);--red-b:rgba(239,68,68,.2);
+  --orange:#ff6b1a;--orange-d:rgba(255,107,26,.08);--orange-b:rgba(255,107,26,.2);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.65;min-height:100vh;}
+
+.hdr{position:sticky;top:0;z-index:100;background:rgba(7,7,10,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--brd);padding:0 44px;}
+.hdr-inner{max-width:900px;margin:0 auto;height:54px;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:4px;}
+.logo em{color:var(--make2);font-style:normal;}
+.pills{display:flex;gap:8px;}
+.pill{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--brd2);border-radius:4px;padding:3px 10px;color:var(--dim);}
+.pill.lit{border-color:var(--make-b);color:var(--make2);}
+.pill.ok{border-color:var(--green-b);color:var(--green);}
+
+.hero{max-width:900px;margin:0 auto;padding:52px 44px 40px;border-bottom:1px solid var(--brd);}
+.eyebrow{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--make2);display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+.eyebrow::before{content:'';width:20px;height:1px;background:var(--make2);}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,6vw,68px);line-height:.92;margin-bottom:14px;}
+.hero h1 em{color:var(--make2);font-style:normal;}
+.hero-sub{font-size:13px;color:var(--mid);max-width:520px;line-height:1.75;margin-bottom:24px;}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;}
+.htag{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;border-radius:4px;padding:4px 10px;}
+.ht-m{background:var(--make-d);border:1px solid var(--make-b);color:var(--make2);}
+.ht-g{background:var(--green-d);border:1px solid var(--green-b);color:var(--green);}
+.ht-o{background:var(--orange-d);border:1px solid var(--orange-b);color:var(--orange);}
+
+.wrap{max-width:900px;margin:0 auto;padding:0 44px 80px;}
+.section{padding:44px 0 0;}
+.sec-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--dim);margin-bottom:20px;display:flex;align-items:center;gap:12px;}
+.sec-lbl::after{content:'';flex:1;height:1px;background:var(--brd);}
+
+/* NOTIONS CLÉS */
+.notion-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.notion-box{background:var(--bg2);border:1px solid var(--brd2);border-radius:8px;padding:16px 18px;}
+.notion-box.featured{border-color:var(--make-b);background:var(--make-d);}
+.notion-term{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;margin-bottom:6px;color:var(--make2);}
+.notion-box.featured .notion-term{color:var(--make3);}
+.notion-def{font-size:12px;color:var(--mid);line-height:1.7;}
+.notion-def strong{color:var(--white);font-weight:500;}
+
+/* COMPARATIF */
+.comp-table{width:100%;border-collapse:collapse;font-size:12px;}
+.comp-table th{background:var(--bg4);color:var(--dim);font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 14px;text-align:left;border-bottom:1px solid var(--brd2);}
+.comp-table td{padding:10px 14px;color:var(--mid);border-bottom:1px solid var(--brd);line-height:1.6;}
+.comp-table tr:last-child td{border-bottom:none;}
+.comp-table td strong{color:var(--white);font-weight:500;}
+.comp-table td.featured{color:var(--make2);}
+.comp-wrap{background:var(--bg2);border:1px solid var(--brd2);border-radius:10px;overflow:hidden;}
+
+/* MODULES */
+.modules-list{display:flex;flex-direction:column;gap:8px;}
+.module-item{display:flex;align-items:flex-start;gap:14px;padding:12px 16px;background:var(--bg2);border:1px solid var(--brd2);border-radius:8px;}
+.module-num{font-family:'Bebas Neue',sans-serif;font-size:28px;line-height:1;color:var(--make-b);-webkit-text-stroke:1px var(--make-b);min-width:28px;}
+.module-body{}
+.module-name{font-size:13px;font-weight:500;color:var(--white);margin-bottom:3px;}
+.module-desc{font-size:12px;color:var(--mid);line-height:1.6;}
+
+/* SCÉNARIO FLUX */
+.flux{display:flex;align-items:center;overflow-x:auto;padding:16px;background:var(--bg3);border:1px solid var(--brd2);border-radius:8px;margin-bottom:14px;gap:0;}
+.flux-node{flex-shrink:0;text-align:center;min-width:110px;}
+.flux-ico{width:44px;height:44px;border-radius:10px;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.flux-ico.trigger{background:var(--green-d);border:2px solid var(--green-b);}
+.flux-ico.action{background:var(--make-d);border:2px solid var(--make-b);}
+.flux-ico.output{background:var(--orange-d);border:2px solid var(--orange-b);}
+.flux-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--mid);}
+.flux-sub{font-size:11px;color:var(--dim);margin-top:3px;}
+.flux-arr{font-size:18px;color:var(--brd2);padding:0 8px;flex-shrink:0;align-self:center;margin-bottom:16px;}
+
+/* PRATIQUES */
+.pratiques{display:flex;flex-direction:column;gap:8px;}
+.pratique-item{display:flex;gap:14px;padding:12px 16px;background:var(--bg2);border:1px solid var(--brd2);border-radius:8px;}
+.pratique-ico{font-size:16px;flex-shrink:0;padding-top:1px;}
+.pratique-body{}
+.pratique-title{font-size:13px;font-weight:500;color:var(--white);margin-bottom:3px;}
+.pratique-desc{font-size:12px;color:var(--mid);line-height:1.6;}
+
+/* ERREURS */
+.erreurs{display:flex;flex-direction:column;gap:10px;}
+.erreur-item{background:var(--red-d);border:1px solid var(--red-b);border-radius:8px;overflow:hidden;}
+.erreur-q{padding:10px 14px;font-size:12px;color:var(--red);font-weight:500;border-bottom:1px solid var(--red-b);}
+.erreur-a{padding:10px 14px;font-size:12px;color:var(--mid);line-height:1.7;}
+.erreur-a::before{content:'→ ';color:var(--green);font-family:'DM Mono',monospace;font-size:11px;}
+
+/* DEBUG */
+.debug-steps{display:flex;flex-direction:column;gap:8px;}
+.debug-step{display:flex;gap:14px;padding:12px 16px;background:var(--bg3);border:1px solid var(--brd2);border-radius:8px;}
+.debug-n{font-family:'DM Mono',monospace;font-size:11px;color:var(--make2);font-weight:500;min-width:22px;}
+.debug-txt{font-size:12px;color:var(--mid);line-height:1.7;}
+.debug-txt strong{color:var(--white);font-weight:500;}
+
+/* CAS RÉEL */
+.biz-box{background:var(--bg3);border:1px solid var(--orange-b);border-radius:8px;padding:16px 18px;}
+.biz-price{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--orange);margin-bottom:8px;}
+.biz-desc{font-size:12px;color:var(--mid);line-height:1.75;}
+.biz-desc strong{color:var(--white);font-weight:500;}
+
+/* LIVRABLES */
+.livrables{display:flex;flex-direction:column;gap:8px;}
+.livrable{display:flex;gap:14px;padding:12px 16px;background:var(--green-d);border:1px solid var(--green-b);border-radius:8px;font-size:12px;color:var(--mid);line-height:1.6;}
+.livrable::before{content:'✓';color:var(--green);font-family:'DM Mono',monospace;font-size:11px;flex-shrink:0;margin-top:1px;}
+.livrable strong{color:var(--white);font-weight:500;}
+
+/* VALIDATED */
+.validated{background:var(--green-d);border:1px solid var(--green-b);border-radius:10px;padding:20px 24px;display:flex;align-items:center;gap:16px;margin-top:40px;}
+.validated-ico{font-size:32px;flex-shrink:0;}
+.validated-body{}
+.validated-title{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:1px;color:var(--green);margin-bottom:4px;}
+.validated-desc{font-size:12px;color:var(--green);opacity:.8;line-height:1.7;}
+
+hr{border:none;border-top:1px solid var(--brd);}
+footer{max-width:900px;margin:0 auto;padding:24px 44px;border-top:1px solid var(--brd);display:flex;align-items:center;justify-content:space-between;}
+.footer-txt{font-family:'DM Mono',monospace;font-size:10px;color:var(--dim);line-height:1.6;}
+.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:4px;color:var(--dim);}
+.footer-logo em{color:var(--make2);font-style:normal;}
+
+@media(max-width:620px){
+  .hdr,.hero,.wrap,footer{padding-left:20px;padding-right:20px;}
+  .notion-grid{grid-template-columns:1fr;}
+  .flux{gap:4px;}
+  .flux-node{min-width:80px;}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-inner">
+    <div class="logo">AGENT<em>IA</em></div>
+    <div class="pills">
+      <div class="pill lit">Session 05</div>
+      <div class="pill">Phase 1</div>
+      <div class="pill ok">✓ Validée</div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Fiche récap — Session 05 / 120</div>
+  <h1>MAKE —<br>PREMIER<br><em>SCÉNARIO</em></h1>
+  <p class="hero-sub">Créer un compte Make, comprendre l'interface, et exécuter ton premier scénario fonctionnel : Google Forms → Gmail.</p>
+  <div class="hero-tags">
+    <span class="htag ht-m">Make.com</span>
+    <span class="htag ht-m">Google Forms</span>
+    <span class="htag ht-m">Gmail</span>
+    <span class="htag ht-g">Scénario validé</span>
+    <span class="htag ht-o">Phase 1 — Fondamentaux</span>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <!-- NOTIONS CLÉS -->
+  <div class="section">
+    <div class="sec-lbl">Notions clés à retenir</div>
+    <div class="notion-grid">
+      <div class="notion-box featured">
+        <div class="notion-term">Make</div>
+        <div class="notion-def">L'outil d'automatisation no-code le plus puissant du marché. Tu construis visuellement des workflows. <strong>Pas une ligne de code.</strong></div>
+      </div>
+      <div class="notion-box">
+        <div class="notion-term">Scénario</div>
+        <div class="notion-def">Un workflow automatisé. Une suite de modules connectés qui s'exécutent dans l'ordre quand un trigger se déclenche.</div>
+      </div>
+      <div class="notion-box">
+        <div class="notion-term">Module</div>
+        <div class="notion-def">Une action unique dans un scénario. Ex : "Watch Responses" = surveiller un formulaire. "Send an Email" = envoyer un email.</div>
+      </div>
+      <div class="notion-box">
+        <div class="notion-term">Connection</div>
+        <div class="notion-def">L'autorisation donnée à Make d'accéder à un service externe (Google, Gmail, Notion...). À faire une fois par service.</div>
+      </div>
+      <div class="notion-box">
+        <div class="notion-term">Trigger</div>
+        <div class="notion-def">Le point de départ du scénario. L'événement qui déclenche tout. Ex : une nouvelle réponse sur un formulaire.</div>
+      </div>
+      <div class="notion-box">
+        <div class="notion-term">Run once</div>
+        <div class="notion-def">Exécution manuelle du scénario. Indispensable pour tester avant d'activer en mode automatique "Every X minutes".</div>
+      </div>
+    </div>
+  </div>
+
+  <hr style="margin-top:44px;">
+
+  <!-- COMPARATIF -->
+  <div class="section">
+    <div class="sec-lbl">Make vs Zapier vs n8n</div>
+    <div class="comp-wrap">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Outil</th>
+            <th>Niveau</th>
+            <th>Prix</th>
+            <th>Quand l'utiliser</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="featured"><strong>Make</strong></td>
+            <td>Intermédiaire</td>
+            <td>Gratuit → payant</td>
+            <td class="featured">Ton outil principal. Le plus puissant visuellement. Logiques complexes possibles.</td>
+          </tr>
+          <tr>
+            <td><strong>Zapier</strong></td>
+            <td>Débutant</td>
+            <td>Plus cher</td>
+            <td>Clients qui veulent du clé en main simple. Moins flexible.</td>
+          </tr>
+          <tr>
+            <td><strong>n8n</strong></td>
+            <td>Avancé</td>
+            <td>Gratuit (self-hosted)</td>
+            <td>Clients avec contraintes RGPD ou qui refusent les SaaS. Technique.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <hr style="margin-top:44px;">
+
+  <!-- 5 MODULES LES PLUS UTILISÉS -->
+  <div class="section">
+    <div class="sec-lbl">Les 5 modules Make les plus utilisés</div>
+    <div class="modules-list">
+      <div class="module-item">
+        <div class="module-num">1</div>
+        <div class="module-body">
+          <div class="module-name">Google Sheets</div>
+          <div class="module-desc">Lire et écrire des données dans un tableur. La base de données no-code par excellence.</div>
+        </div>
+      </div>
+      <div class="module-item">
+        <div class="module-num">2</div>
+        <div class="module-body">
+          <div class="module-name">Gmail</div>
+          <div class="module-desc">Envoyer des emails automatiques depuis ton compte. Celui que tu viens de configurer.</div>
+        </div>
+      </div>
+      <div class="module-item">
+        <div class="module-num">3</div>
+        <div class="module-body">
+          <div class="module-name">HTTP</div>
+          <div class="module-desc">Appeler n'importe quelle API externe. Le module universel — indispensable pour connecter Claude ou Notion.</div>
+        </div>
+      </div>
+      <div class="module-item">
+        <div class="module-num">4</div>
+        <div class="module-body">
+          <div class="module-name">Webhooks</div>
+          <div class="module-desc">Recevoir des données en temps réel depuis une source externe. Trigger le plus puissant de Make.</div>
+        </div>
+      </div>
+      <div class="module-item">
+        <div class="module-num">5</div>
+        <div class="module-body">
+          <div class="module-name">OpenAI / Claude</div>
+          <div class="module-desc">Injecter de l'IA directement dans tes flux. Le module qui fait la différence en consulting.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr style="margin-top:44px;">
+
+  <!-- SCÉNARIO CONSTRUIT -->
+  <div class="section">
+    <div class="sec-lbl">Scénario construit — Google Forms → Gmail</div>
+    <div class="flux">
+      <div class="flux-node">
+        <div class="flux-ico trigger">📋</div>
+        <div class="flux-lbl">Trigger</div>
+        <div class="flux-sub">Google Forms<br>Watch Responses</div>
+      </div>
+      <div class="flux-arr">→</div>
+      <div class="flux-node">
+        <div class="flux-ico action">⚙️</div>
+        <div class="flux-lbl">Make</div>
+        <div class="flux-sub">Scénario<br>actif</div>
+      </div>
+      <div class="flux-arr">→</div>
+      <div class="flux-node">
+        <div class="flux-ico action">📧</div>
+        <div class="flux-lbl">Action</div>
+        <div class="flux-sub">Gmail<br>Send an Email</div>
+      </div>
+      <div class="flux-arr">→</div>
+      <div class="flux-node">
+        <div class="flux-ico output">✅</div>
+        <div class="flux-lbl">Output</div>
+        <div class="flux-sub">Email reçu<br>automatiquement</div>
+      </div>
+    </div>
+  </div>
+
+  <hr style="margin-top:44px;">
+
+  <!-- MEILLEURES PRATIQUES -->
+  <div class="section">
+    <div class="sec-lbl">Meilleures pratiques pour un scénario pro</div>
+    <div class="pratiques">
+      <div class="pratique-item">
+        <div class="pratique-ico">📝</div>
+        <div class="pratique-body">
+          <div class="pratique-title">Nomme chaque scénario clairement</div>
+          <div class="pratique-desc">Pas "Scénario 1" mais "Google Forms → Email de confirmation". Dans 6 mois tu dois comprendre ce que ça fait sans l'ouvrir.</div>
+        </div>
+      </div>
+      <div class="pratique-item">
+        <div class="pratique-ico">🧪</div>
+        <div class="pratique-body">
+          <div class="pratique-title">Teste toujours avec Run once avant d'activer</div>
+          <div class="pratique-desc">Jamais activer un scénario sans l'avoir testé manuellement. Un scénario non testé en prod = catastrophe garantie.</div>
+        </div>
+      </div>
+      <div class="pratique-item">
+        <div class="pratique-ico">🛡️</div>
+        <div class="pratique-body">
+          <div class="pratique-title">Mets un gestionnaire d'erreur sur les modules critiques</div>
+          <div class="pratique-desc">Si un module plante, Make peut soit arrêter tout le scénario, soit continuer. Choisis selon le cas d'usage client.</div>
+        </div>
+      </div>
+      <div class="pratique-item">
+        <div class="pratique-ico">📄</div>
+        <div class="pratique-body">
+          <div class="pratique-title">Documente ce que fait chaque scénario</div>
+          <div class="pratique-desc">Utilise les notes Make ou un doc externe. Indispensable quand tu gères les scénarios de plusieurs clients.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr style="margin-top:44px;">
+
+  <!-- 3 ERREURS CLASSIQUES -->
+  <div class="section">
+    <div class="sec-lbl">Les 3 erreurs classiques débutant</div>
+    <div class="erreurs">
+      <div class="erreur-item">
+        <div class="erreur-q">Activer le scénario sans l'avoir testé</div>
+        <div class="erreur-a">Utilise toujours Run once d'abord. Le scénario tourne dans le vide ou plante en production face à un vrai client.</div>
+      </div>
+      <div class="erreur-item">
+        <div class="erreur-q">Mettre une variable au lieu d'un email fixe dans le champ "À"</div>
+        <div class="erreur-a">Pour un test : toujours ton propre email en dur. Les variables dynamiques, c'est pour la version finale seulement. Tu l'as vécu ce soir.</div>
+      </div>
+      <div class="erreur-item">
+        <div class="erreur-q">Ne pas lire les logs quand ça plante</div>
+        <div class="erreur-a">La réponse est toujours dans les logs. Clique sur Open log → lis le message exact → Google si besoin. Jamais chercher à l'aveugle.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr style="margin-top:44px;">
+
+  <!-- COMMENT DÉBOGUER -->
+  <div class="section">
+    <div class="sec-lbl">Comment déboguer</div>
+    <div class="debug-steps">
+      <div class="debug-step">
+        <div class="debug-n">01</div>
+        <div class="debug-txt">Clique sur <strong>Run once</strong> → regarde les bulles sur chaque module</div>
+      </div>
+      <div class="debug-step">
+        <div class="debug-n">02</div>
+        <div class="debug-txt"><strong>Module vert</strong> = OK · <strong>Module rouge</strong> = erreur à cet endroit précis</div>
+      </div>
+      <div class="debug-step">
+        <div class="debug-n">03</div>
+        <div class="debug-txt">Clique sur le module rouge → <strong>Open log</strong> → lis le message exact de l'erreur</div>
+      </div>
+      <div class="debug-step">
+        <div class="debug-n">04</div>
+        <div class="debug-txt">Google l'erreur si tu ne comprends pas — <strong>la doc Make est très bien faite</strong></div>
+      </div>
+      <div class="debug-step">
+        <div class="debug-n">05</div>
+        <div class="debug-txt">Corrige le champ problématique → sauvegarde → <strong>Run once</strong> à nouveau</div>
+      </div>
+    </div>
+  </div>
+
+  <hr style="margin-top:44px;">
+
+  <!-- CAS RÉEL -->
+  <div class="section">
+    <div class="sec-lbl">Cas réel d'entreprise</div>
+    <div class="biz-box">
+      <div class="biz-price">Setup 1 800€ + 350€/mois</div>
+      <div class="biz-desc">
+        <strong>Secteur : E-commerce</strong><br><br>
+        50 commandes/jour × 3 min de traitement manuel = 2h30 perdues chaque jour.<br>
+        Make automatise tout : confirmation commande, email client, mise à jour stock, alerte équipe.<br><br>
+        <strong>ROI client : remboursé en moins de 10 jours.</strong>
+      </div>
+    </div>
+  </div>
+
+  <hr style="margin-top:44px;">
+
+  <!-- LIVRABLES VALIDÉS -->
+  <div class="section">
+    <div class="sec-lbl">Livrables validés cette session</div>
+    <div class="livrables">
+      <div class="livrable"><strong>Compte Make créé</strong> — accès à l'interface confirmé</div>
+      <div class="livrable"><strong>Module Google Forms configuré</strong> — Watch Responses + connexion Google + Form ID</div>
+      <div class="livrable"><strong>Module Gmail configuré</strong> — Send an Email + destinataire + sujet + contenu</div>
+      <div class="livrable"><strong>Scénario exécuté avec Run once</strong> — formulaire soumis, email reçu</div>
+      <div class="livrable"><strong>Logs lus et compris</strong> — erreurs identifiées et corrigées en temps réel</div>
+      <div class="livrable"><strong>Prompt Make rédigé</strong> — Make vs Zapier vs n8n, modules, pratiques, erreurs, debug</div>
+    </div>
+  </div>
+
+  <div class="validated">
+    <div class="validated-ico">🎯</div>
+    <div class="validated-body">
+      <div class="validated-title">Session 05 validée</div>
+      <div class="validated-desc">Ton premier scénario Make fonctionne. Google Form → Gmail en automatique. C'est la base de tout ce que tu vas construire ensuite pour tes clients.</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-txt">Session 05 / 120 — Validée ✓ · Phase 1 — Fondamentaux IA<br>AGENTIA Bootcamp Consultant IA</div>
+  <div class="footer-logo">AGENT<em>IA</em></div>
+</footer>
+
+</body>
+</html>
